@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.2.18
+
+[compare changes](https://github.com/shba007/nuxtemplate/compare/v0.2.17...v0.2.18)
+
+### 🩹 Fixes
+
+- Update Dockerfile to include nodejs installation and improve build commands ([7013543](https://github.com/shba007/nuxtemplate/commit/7013543))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v0.2.17
 
 [compare changes](https://github.com/shba007/nuxtemplate/compare/v0.2.16...v0.2.17)
