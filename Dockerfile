@@ -1,6 +1,10 @@
 FROM oven/bun:1-alpine AS builder
 
+ARG SITE_URL
+
 WORKDIR /app
+
+RUN apk add --no-cache nodejs
 
 COPY package.json bun.lock ./
 COPY nuxt.config.ts drizzle.config.ts ./
@@ -8,11 +12,11 @@ COPY nuxt.config.ts drizzle.config.ts ./
 ENV NITRO_PRESET=bun
 ENV NUXT_PUBLIC_SITE_URL=$SITE_URL
 
-RUN bun install --frozen-lockfile
+RUN bun install --frozen-lockfile --ignore-scripts
 
 COPY . .
 
-RUN bun run build
+RUN node ./node_modules/nuxt/bin/nuxt.mjs prepare && node ./node_modules/nuxt/bin/nuxt.mjs build
 
 FROM oven/bun:1-alpine AS runner
 
