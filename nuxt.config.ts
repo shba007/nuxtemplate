@@ -153,9 +153,7 @@ export default defineNuxtConfig({
     disallow: ['/_nuxt/'],
   },
   pwa: {
-    srcDir: '../public/services',
-    filename: 'sw-main.ts',
-    strategies: 'injectManifest',
+    strategies: 'buildSW',
     injectRegister: 'auto',
     registerType: 'autoUpdate',
     includeManifestIcons: false,
@@ -297,7 +295,9 @@ export default defineNuxtConfig({
         },
       ],
     },
-    injectManifest: {
+    buildSW: {
+      swSrc: 'public/services/sw-main.ts',
+      swDest: 'sw-main.js',
       globPatterns: ['**/*.{js,json,css,html,txt,svg,png,ico,webp,woff,woff2,ttf,eot,otf,wasm}'],
       globIgnores: ['manifest**.webmanifest'],
       maximumFileSizeToCacheInBytes: 5242880,

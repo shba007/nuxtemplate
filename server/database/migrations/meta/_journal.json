@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798263868704,
+      "tag": "0000_huge_rafael_vega",
+      "breakpoints": true
+    }
+  ]
+}

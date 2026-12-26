@@ -32,7 +32,7 @@
 
 **NuxTemplate** is a battle-tested, production-ready starter template for building universal applications across **Web**, **Desktop** (macOS, Windows, Linux), and **Mobile** (Android) from a single Vue 3 codebase. Engineered with Nuxt 4 and Tauri 2, it comes fully wired with server-side rendering, desktop auto-updates, offline PWA service workers, push notifications, and automated GitHub Actions CI/CD pipelines.
 
-Designed for rapid delivery, the template features native Google OAuth 2.0 and email OTP authentication, Prisma ORM with SQLite, Model Context Protocol (MCP) server support, and a complete modern developer toolchain powered by Bun.
+Designed for rapid delivery, the template features native Google OAuth 2.0 and email OTP authentication, Drizzle ORM with SQLite/libSQL, Model Context Protocol (MCP) server support, and a complete modern developer toolchain powered by Bun.
 
 ### Features
 
@@ -41,7 +41,7 @@ Designed for rapid delivery, the template features native Google OAuth 2.0 and e
 - 📱 **Offline-Ready PWA & Push Notifications**: Workbox service worker caching (NetworkFirst HTML, StaleWhileRevalidate API, CacheFirst assets) paired with Web Push notifications.
 - 🔐 **Authentication & User Management**: Preconfigured Google OAuth 2.0 and passwordless OTP authentication via `nuxt-auth-utils`, integrated with Notion database user sync.
 - 🤖 **Model Context Protocol (MCP) Integration**: Built-in AI tool server powered by `@nuxtjs/mcp-toolkit` and Zod schema validation.
-- 🛠️ **Production Toolchain**: Fast development powered by Bun 1.4, Prisma 7 ORM, Pinia state management, Regle form validation, Tailwind CSS dark mode, Vitest unit testing, and Docker Swarm deployment.
+- 🛠️ **Production Toolchain**: Fast development powered by Bun 1.4, Drizzle ORM, Pinia state management, Regle form validation, Tailwind CSS dark mode, Vitest unit testing, and Docker Swarm deployment.
 
 ---
 
@@ -69,7 +69,7 @@ cd my-app
 bun install
 ```
 
-> **Note**: The `postinstall` script automatically executes `nuxt prepare && prisma generate`.
+> **Note**: The `postinstall` script automatically executes `nuxt prepare`.
 
 ### 3. Configure Environment
 
@@ -136,14 +136,15 @@ bun tauri icon ./public/logo.svg
 ├── server/               # Nitro Server Engine
 │   ├── api/              # API Endpoints (health, user, push notifications, sitemap)
 │   ├── emails/           # Transactional email definitions & templates
+│   ├── database/         # Drizzle ORM schema, migrations & seed script
 │   ├── mcp/              # Model Context Protocol tools (defineMcpTool)
 │   ├── middleware/       # Server request middleware (auth verification)
 │   ├── routes/           # Server routes (Google OAuth callback, Email OTP)
-│   └── utils/            # Prisma client instance, Notion integration, helpers
+│   └── utils/            # Drizzle client instance, Notion integration, helpers
 ├── shared/               # Universal code shared between client and server
 │   ├── types/            # Zod validation schemas (emailFormSchema, userFormSchema)
 │   └── utils/            # Case conversion and shared utilities
-├── prisma/               # Database schema & migrations (SQLite default)
+├── drizzle.config.ts     # Drizzle Kit configuration (SQLite/libSQL default)
 ├── public/               # Static assets & Service Worker scripts (sw-main.ts, sw-push.ts)
 ├── src-tauri/            # Tauri 2 native desktop and mobile configuration
 └── test/                 # Test suites (k6 load testing, Vitest unit tests)
@@ -257,7 +258,7 @@ Configure the following environment variables in `.env` (development) and your p
 | Variable                                  |  Type   | Required | Description                                                                          |
 | :---------------------------------------- | :-----: | :------: | :----------------------------------------------------------------------------------- |
 | `NODE_ENV`                                | String  |   Yes    | Runtime environment (`development` \| `production`).                                 |
-| `DATABASE_URL`                            | String  |   Yes    | Prisma connection string (e.g. `file:./dev.db`).                                     |
+| `DATABASE_URL`                            | String  |   Yes    | Drizzle/libSQL connection string (e.g. `file:./dev.db`).                             |
 | `NUXT_SESSION_PASSWORD`                   | String  |   Yes    | At least 32-character random string used by `nuxt-auth-utils` to seal cookies.       |
 | `NUXT_PUBLIC_SITE_URL`                    |   URL   |   Yes    | Canonical public URL of the application.                                             |
 | `NUXT_OAUTH_GOOGLE_CLIENT_ID`             | String  | Optional | Google Cloud OAuth Client ID for social authentication.                              |
@@ -335,32 +336,33 @@ The production stack configuration is defined in `docker-compose.prod.yml`:
 
 All scripts are executed using Bun:
 
-| Script                          | Command                                              | Purpose                                                    |
-| :------------------------------ | :--------------------------------------------------- | :--------------------------------------------------------- |
-| `bun run dev`                   | `nuxt dev`                                           | Start Nuxt development server with hot-module replacement. |
-| `bun run build`                 | `nuxt build`                                         | Build the full-stack Nuxt application for production.      |
-| `bun run generate`              | `nuxt generate`                                      | Prerender static HTML for distribution (used by Tauri).    |
-| `bun run preview`               | `nuxt preview`                                       | Locally preview the production build output.               |
-| `bun run start`                 | `node --env-file=.env.prod .output/server/index.mjs` | Start production server with environment variables.        |
-| `bun run clean`                 | `nuxt cleanup && (cd src-tauri && cargo clean)`      | Clean Nuxt build cache and Cargo artifacts.                |
-| `bun run lint`                  | `eslint . --fix`                                     | Lint codebase with ESLint and auto-fix violations.         |
-| `bun run format`                | `prettier . --write`                                 | Format code using Prettier with Tailwind CSS sorting.      |
-| `bun run detect`                | `gitleaks git --verbose`                             | Scan commit history for secrets using Gitleaks.            |
-| `bun run test`                  | `vitest`                                             | Run unit and component test suites with Vitest.            |
-| `bun run test:watch`            | `vitest --watch`                                     | Run Vitest in interactive watch mode.                      |
-| `bun run test:coverage`         | `vitest --coverage`                                  | Generate code test coverage report.                        |
-| `bun run test:unit`             | `vitest --project unit`                              | Run unit test project suite only.                          |
-| `bun run test:nuxt`             | `vitest --project nuxt`                              | Run Nuxt-specific test suite.                              |
-| `bun run test:load`             | `k6 run test/load.test.ts`                           | Execute API load testing suite with k6.                    |
-| `bun run prisma:push`           | `prisma db push`                                     | Push schema changes directly to the database.              |
-| `bun run prisma:pull`           | `prisma db pull`                                     | Introspect existing database into Prisma schema.           |
-| `bun run prisma:migrate:dev`    | `prisma migrate dev`                                 | Create and apply migration in development.                 |
-| `bun run prisma:migrate:deploy` | `prisma migrate deploy`                              | Apply pending migrations in production.                    |
-| `bun run prisma:studio`         | `prisma studio`                                      | Open Prisma Studio GUI to view and edit database data.     |
-| `bun run tauri:dev`             | `tauri dev`                                          | Launch native desktop application in development mode.     |
-| `bun run tauri:build`           | `tauri build`                                        | Build native desktop binaries for current host OS.         |
-| `bun run tauri:dev:mobile`      | `tauri android dev`                                  | Launch Android application in emulator / connected device. |
-| `bun run tauri:build:mobile`    | `tauri android build`                                | Compile Android universal release APK and AAB.             |
+| Script                       | Command                                              | Purpose                                                    |
+| :--------------------------- | :--------------------------------------------------- | :--------------------------------------------------------- |
+| `bun run dev`                | `nuxt dev`                                           | Start Nuxt development server with hot-module replacement. |
+| `bun run build`              | `nuxt build`                                         | Build the full-stack Nuxt application for production.      |
+| `bun run generate`           | `nuxt generate`                                      | Prerender static HTML for distribution (used by Tauri).    |
+| `bun run preview`            | `nuxt preview`                                       | Locally preview the production build output.               |
+| `bun run start`              | `node --env-file=.env.prod .output/server/index.mjs` | Start production server with environment variables.        |
+| `bun run clean`              | `nuxt cleanup && (cd src-tauri && cargo clean)`      | Clean Nuxt build cache and Cargo artifacts.                |
+| `bun run lint`               | `eslint . --fix`                                     | Lint codebase with ESLint and auto-fix violations.         |
+| `bun run format`             | `prettier . --write`                                 | Format code using Prettier with Tailwind CSS sorting.      |
+| `bun run detect`             | `gitleaks git --verbose`                             | Scan commit history for secrets using Gitleaks.            |
+| `bun run test`               | `vitest`                                             | Run unit and component test suites with Vitest.            |
+| `bun run test:watch`         | `vitest --watch`                                     | Run Vitest in interactive watch mode.                      |
+| `bun run test:coverage`      | `vitest --coverage`                                  | Generate code test coverage report.                        |
+| `bun run test:unit`          | `vitest --project unit`                              | Run unit test project suite only.                          |
+| `bun run test:nuxt`          | `vitest --project nuxt`                              | Run Nuxt-specific test suite.                              |
+| `bun run test:load`          | `k6 run test/load.test.ts`                           | Execute API load testing suite with k6.                    |
+| `bun run db:generate`        | `drizzle-kit generate`                               | Generate SQL migration files from the Drizzle schema.      |
+| `bun run db:migrate`         | `drizzle-kit migrate`                                | Apply pending Drizzle migrations to the database.          |
+| `bun run db:push`            | `drizzle-kit push`                                   | Push Drizzle schema changes directly to the database.      |
+| `bun run db:pull`            | `drizzle-kit pull`                                   | Introspect existing database into a Drizzle schema.        |
+| `bun run db:seed`            | `bun server/database/seed.ts`                        | Seed initial data using the Drizzle seed script.           |
+| `bun run db:studio`          | `drizzle-kit studio`                                 | Open Drizzle Studio GUI to view and edit database data.    |
+| `bun run tauri:dev`          | `tauri dev`                                          | Launch native desktop application in development mode.     |
+| `bun run tauri:build`        | `tauri build`                                        | Build native desktop binaries for current host OS.         |
+| `bun run tauri:dev:mobile`   | `tauri android dev`                                  | Launch Android application in emulator / connected device. |
+| `bun run tauri:build:mobile` | `tauri android build`                                | Compile Android universal release APK and AAB.             |
 
 </details>
 
