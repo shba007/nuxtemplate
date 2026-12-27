@@ -89,35 +89,41 @@ watch(permissionGranted, async (value) => {
 <style>
 * {
   -webkit-tap-highlight-color: transparent;
-  scrollbar-width: 6px;
+  scrollbar-width: thin;
   @apply antialiased;
 }
 
 *::-webkit-scrollbar {
-  @apply block size-[6px] bg-light-400 dark:bg-dark-400;
+  @apply block size-[6px] bg-light-500 dark:bg-dark-500;
 }
 
 *::-webkit-scrollbar-thumb {
-  @apply rounded-md bg-light-600 dark:bg-dark-600;
+  @apply rounded-full bg-light-600 dark:bg-dark-600;
 }
 
 html {
   @apply relative overflow-x-hidden scroll-smooth;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
-  @apply relative min-h-screen overflow-x-hidden bg-light-400 fill-black font-main text-black dark:bg-dark-400 dark:fill-white dark:text-white;
+  @apply relative min-h-screen overflow-x-hidden bg-white fill-black font-main text-black transition-colors dark:bg-black dark:fill-white dark:text-white;
 }
 
 svg.iconify--local {
   @apply !m-0 !box-content;
 }
 
-.scrollbar-hidden::-webkit-scrollbar {
-  display: none;
+.scrollbar-hidden {
+  scrollbar-width: none;
 }
 
 .scrollbar-hidden::-webkit-scrollbar {
+  display: none;
   width: 0;
   height: 0;
 }

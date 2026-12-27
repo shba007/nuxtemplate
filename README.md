@@ -1,383 +1,234 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shba007/nuxtemplate/main/public/logo.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shba007/nuxtemplate/main/public/logo.png">
-    <img src="https://raw.githubusercontent.com/shba007/nuxtemplate/main/public/logo.png" alt="NuxTemplate Logo" width="80" />
-  </picture>
+  <img src="./public/logo.svg" alt="NuxTemplate Logo" width="80" height="80" />
 </p>
 
 <h1 align="center">NuxTemplate</h1>
 
 <p align="center">
-  <strong>Universal Full-Stack Application Template powered by Nuxt 4, TypeScript, Tailwind CSS, and Tauri 2</strong>
+  <strong>Universal Full-Stack Application Template powered by Nuxt 4, TypeScript, Tailwind CSS, Drizzle ORM, and Tauri 2</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/shba007/nuxtemplate/releases"><img src="https://img.shields.io/github/v/release/shba007/nuxtemplate?color=3b82f6&logo=github" alt="GitHub Release" /></a>
-  <a href="https://github.com/shba007/nuxtemplate/blob/main/LICENSE"><img src="https://img.shields.io/github/license/shba007/nuxtemplate?color=green" alt="License: MIT" /></a>
-  <a href="https://github.com/shba007/nuxtemplate/actions/workflows/integrate.yml"><img src="https://github.com/shba007/nuxtemplate/actions/workflows/integrate.yml/badge.svg" alt="Nuxt CI" /></a>
-  <a href="https://github.com/shba007/nuxtemplate/actions/workflows/deploy.yml"><img src="https://github.com/shba007/nuxtemplate/actions/workflows/deploy.yml/badge.svg" alt="Nuxt CD" /></a>
-  <a href="https://bun.sh"><img src="https://img.shields.io/badge/Bun-%3E%3D1.2.9-black?logo=bun" alt="Bun Runtime" /></a>
-  <a href="https://nuxt.com"><img src="https://img.shields.io/badge/Nuxt-4.x-00DC82?logo=nuxt.js&logoColor=white" alt="Nuxt 4" /></a>
-  <a href="https://tauri.app"><img src="https://img.shields.io/badge/Tauri-2.x-24C8DB?logo=tauri&logoColor=white" alt="Tauri 2" /></a>
+  <a href="https://github.com/shba007/nuxtemplate/releases"><img src="https://img.shields.io/github/v/release/shba007/nuxtemplate?style=flat-square&color=000000" alt="GitHub Release" /></a>
+  <a href="https://github.com/shba007/nuxtemplate/actions/workflows/integrate.yml"><img src="https://img.shields.io/github/actions/workflow/status/shba007/nuxtemplate/integrate.yml?style=flat-square&label=CI" alt="CI Status" /></a>
+  <a href="https://github.com/shba007/nuxtemplate/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/shba007/nuxtemplate/deploy.yml?style=flat-square&label=CD" alt="CD Status" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/github/license/shba007/nuxtemplate?style=flat-square&color=000000" alt="License: MIT" /></a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/shba007/nuxtemplate/main/public/previews/landing.webp" alt="NuxTemplate Landing Preview" width="850" />
+  <img src="https://img.shields.io/badge/Nuxt-4.7-000000?style=flat-square&logo=nuxt&logoColor=white" alt="Nuxt 4" />
+  <img src="https://img.shields.io/badge/Tauri-2.13-000000?style=flat-square&logo=tauri&logoColor=white" alt="Tauri 2" />
+  <img src="https://img.shields.io/badge/Bun-1.5-000000?style=flat-square&logo=bun&logoColor=white" alt="Bun" />
+  <img src="https://img.shields.io/badge/Drizzle_ORM-0.45-000000?style=flat-square&logo=drizzle&logoColor=white" alt="Drizzle ORM" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-000000?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/TypeScript-6.0-000000?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
 </p>
 
 ---
 
-## Overview
+**NuxTemplate** is a starter template for shipping universal applications across **Web (SSR/Nitro)**, **Desktop (macOS ARM, Windows, Linux via Tauri 2)**, and **Mobile (Android)** from a single Vue 3 / Nuxt 4 codebase. It includes signed desktop auto-updates, an offline-capable PWA service worker with Web Push notifications, Google OAuth 2.0 + email OTP authentication, Drizzle ORM with SQLite/libSQL, an MCP tool server, and automated GitHub Actions CI/CD pipelines.
 
-**NuxTemplate** is a battle-tested, production-ready starter template for building universal applications across **Web**, **Desktop** (macOS, Windows, Linux), and **Mobile** (Android) from a single Vue 3 codebase. Engineered with Nuxt 4 and Tauri 2, it comes fully wired with server-side rendering, desktop auto-updates, offline PWA service workers, push notifications, and automated GitHub Actions CI/CD pipelines.
-
-Designed for rapid delivery, the template features native Google OAuth 2.0 and email OTP authentication, Drizzle ORM with SQLite/libSQL, Model Context Protocol (MCP) server support, and a complete modern developer toolchain powered by Bun.
+<p align="center">
+  <img src="./public/preview/demo.gif" alt="NuxTemplate Demo" width="800" />
+</p>
 
 ### Features
 
-- 🌐 **Cross-Platform Target**: Ship simultaneously to Web (SSR/Edge via Nitro), Desktop (macOS Universal, Windows x64, Linux GTK via Tauri 2), and Mobile (Android APK & AAB).
-- 🔄 **Cryptographic In-App Auto-Updates**: Built-in desktop updater (`useAppUpdater`) validating releases against GitHub Releases using Minisign signatures.
-- 📱 **Offline-Ready PWA & Push Notifications**: Workbox service worker caching (NetworkFirst HTML, StaleWhileRevalidate API, CacheFirst assets) paired with Web Push notifications.
-- 🔐 **Authentication & User Management**: Preconfigured Google OAuth 2.0 and passwordless OTP authentication via `nuxt-auth-utils`, integrated with Notion database user sync.
-- 🤖 **Model Context Protocol (MCP) Integration**: Built-in AI tool server powered by `@nuxtjs/mcp-toolkit` and Zod schema validation.
-- 🛠️ **Production Toolchain**: Fast development powered by Bun 1.4, Drizzle ORM, Pinia state management, Regle form validation, Tailwind CSS dark mode, Vitest unit testing, and Docker Swarm deployment.
+- **Cross-Platform Targets**: Ship simultaneously to Web (SSR/Nitro), Desktop (macOS Apple Silicon, Windows, Linux), and Mobile (Android APK & AAB).
+- **Signed Auto-Updates**: Built-in `useAppUpdater` composable checking GitHub Releases with Minisign verification.
+- **Offline PWA & Web Push**: Vite PWA v2 (`buildSW` with Workbox) caching strategy and Web Push subscription/send endpoints.
+- **Authentication & User Sync**: Google OAuth 2.0 and two-step passwordless email OTP via `nuxt-auth-utils`, paired with Notion user profile sync.
+- **Drizzle ORM (SQLite / libSQL)**: Type-safe schema, generated SQL migrations, and idempotent seed script via `@libsql/client`.
+- **MCP Server Integration**: Built-in Model Context Protocol tool server powered by `@nuxtjs/mcp-toolkit` and Zod.
 
 ---
 
 ## Quick Start
 
-### 1. Scaffold a New Project
+1. **Scaffold or clone the template:**
 
-Clone the template into a new directory using `giget`:
+   ```bash
+   bunx giget@latest gh:shba007/nuxtemplate#main my-app
+   cd my-app
+   ```
+
+2. **Install dependencies and configure environment:**
+
+   ```bash
+   bun install
+   cp .env.example .env
+   ```
+
+3. **Start development:**
+
+   | Target           | Command                    | Notes                                   |
+   | :--------------- | :------------------------- | :-------------------------------------- |
+   | Web (SSR)        | `bun run dev`              | Runs at `http://localhost:3000`         |
+   | Desktop (Tauri)  | `bun run tauri:dev`        | Launches native window with HMR         |
+   | Mobile (Android) | `bun run tauri:dev:mobile` | Runs on connected device or emulator    |
+   | Database Push    | `bun run db:push`          | Applies Drizzle schema to SQLite/libSQL |
+
+---
+
+## Project Customization
+
+When starting a new project from this template, replace the following identifiers:
+
+| File                           | Target Fields / Keys                                                              | Purpose                                                  |
+| :----------------------------- | :-------------------------------------------------------------------------------- | :------------------------------------------------------- |
+| `package.json`                 | `name`, `description`, `author`, `repository.url`, `docker:build`, `docker:start` | Package metadata and Docker image tag                    |
+| `nuxt.config.ts`               | `site.name`, `site.url`, `mcp.name`, `pwa.manifest`                               | SEO metadata, MCP server name, and PWA manifest          |
+| `tailwind.config.ts`           | `theme.fontFamily`, `theme.colors`                                                | Brand typography and color tokens                        |
+| `public/logo.svg`              | Canonical vector mark                                                             | Sole source of truth; sync all derived icons after edits |
+| `src-tauri/Cargo.toml`         | `[package]` `name`, `description`, `authors`, `repository`                        | Rust crate metadata                                      |
+| `src-tauri/tauri.conf.json`    | `productName`, `identifier`, `app.windows[0].title`, `plugins.updater`            | Bundle ID, window title, and updater endpoints/pubkey    |
+| `.github/workflows/deploy.yml` | Android `asset_name` entries                                                      | Release artifact filenames (`.apk` / `.aab`)             |
+
+Generate all desktop, iOS, and Android icons from `public/logo.svg`:
 
 ```bash
-# Using Bun (Recommended)
-bunx giget@latest gh:shba007/nuxtemplate#main my-app
-
-# Using PNPM
-pnpm dlx giget@latest gh:shba007/nuxtemplate#main my-app
-
-# Using NPX
-npx giget@latest gh:shba007/nuxtemplate#main my-app
-```
-
-### 2. Install Dependencies
-
-```bash
-cd my-app
-bun install
-```
-
-> **Note**: The `postinstall` script automatically executes `nuxt prepare`.
-
-### 3. Configure Environment
-
-Copy the example environment configuration:
-
-```bash
-cp .env.example .env
-```
-
-Populate the required credentials in `.env` (see [Environment Variables](#environment-variables)).
-
-### 4. Run Development Server
-
-```bash
-# Web application (http://localhost:3000)
-bun run dev
-
-# Desktop application (Tauri + Nuxt Dev)
-bun run tauri:dev
-
-# Android mobile application
-bun run tauri:dev:mobile
+bunx @tauri-apps/cli icon ./public/logo.svg
+cp ./src-tauri/icons/icon.ico ./public/favicon.ico
 ```
 
 ---
 
-## Template Customization Checklist
+## Programmatic API
 
-When starting a new project from this template, replace the following project identifiers:
+### `useAppUpdater(options?: UseAppUpdaterOptions)`
 
-| File                               | Target Fields / Keys                                                                                                         | Description                                                                   |
-| :--------------------------------- | :--------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------- |
-| **`package.json`**                 | `name`, `description`, `author`, `repository.url`, `docker:build`, `docker:start`                                            | Package name, metadata, and Docker container tag.                             |
-| **`nuxt.config.ts`**               | `site.name`, `site.url`, `mcp.name`, `pwa.manifest` (`name`, `short_name`, `description`, `theme_color`, `background_color`) | Site metadata, MCP server name, and PWA manifest properties.                  |
-| **`tailwind.config.ts`**           | `theme.fontFamily.main`, `theme.fontFamily.sub`, `theme.colors` (`light`, `dark`, `primary`, `success`, `warning`, `alert`)  | Custom fonts and color palette scales.                                        |
-| **`src-tauri/Cargo.toml`**         | `[package]` `name`, `description`, `authors`, `repository`                                                                   | Rust crate metadata.                                                          |
-| **`src-tauri/tauri.conf.json`**    | `productName`, `identifier`, `app.windows[0].title`, `plugins.updater.pubkey`, `plugins.updater.endpoints`                   | App bundle ID (e.g. `com.company.app`), window title, and update server URLs. |
-| **`.github/workflows/deploy.yml`** | Lines 270 & 278 (`asset_name`)                                                                                               | Output filename for Android release artifacts (`.apk` and `.aab`).            |
-| **`public/pwa/` & `public/`**      | `logo.png`, `logo.svg`, `favicon.ico`, `public/pwa/icon-*.png`                                                               | Replace template icons and branding assets.                                   |
+Checks for, downloads, and installs signed Tauri desktop updates via `@tauri-apps/plugin-updater`.
 
-### Generate Application Icons
-
-Generate cross-platform application icons for Tauri (Desktop & Mobile) and PWA from a source image:
-
-```bash
-bun tauri icon ./public/logo.svg
+```ts
+const { isChecking, updateAvailable, progress, version, checkForUpdates, downloadAndInstall } = useAppUpdater({
+  checkOnStartup: true,
+  autoInstall: false,
+})
 ```
+
+| Option / Return                | Type                  | Default / Description                                           |
+| :----------------------------- | :-------------------- | :-------------------------------------------------------------- |
+| `checkOnStartup`               | `boolean`             | `true` — triggers update check on mount                         |
+| `autoInstall`                  | `boolean`             | `false` — downloads and relaunches automatically when available |
+| `isChecking` / `isDownloading` | `Ref<boolean>`        | Active update request state                                     |
+| `updateAvailable`              | `Ref<boolean>`        | Whether a newer signed release was found                        |
+| `progress`                     | `Ref<number>`         | Download percentage (`0`–`100`)                                 |
+| `version` / `releaseNotes`     | `Ref<string \| null>` | Remote release version and notes                                |
+| `error`                        | `Ref<string \| null>` | Last updater error message                                      |
+
+### Server Endpoints
+
+| Endpoint                                 |  Method  |   Auth   | Purpose                                           |
+| :--------------------------------------- | :------: | :------: | :------------------------------------------------ |
+| `/api/health`                            |  `GET`   |  Public  | Returns `{ status, version, buildTime, node }`    |
+| `/auth/google`                           |  `GET`   |  Public  | Google OAuth 2.0 callback & session creation      |
+| `/auth/email`                            |  `POST`  |  Public  | Two-step email OTP generation & verification      |
+| `/api/user`                              |  `POST`  | Required | Updates user profile in Notion (`userFormSchema`) |
+| `/api/notification/push/subscribe`       |  `POST`  |  Public  | Stores a browser `PushSubscription`               |
+| `/api/notification/push/send`            |  `POST`  | Internal | Broadcasts push notification to all subscribers   |
+| `/api/notification/push/:id/send`        |  `POST`  | Internal | Sends push notification to one subscription ID    |
+| `/api/notification/push/:id/unsubscribe` | `DELETE` |  Public  | Deletes a stored push subscription                |
+| `/api/__sitemap__/urls`                  |  `GET`   |  Public  | Dynamic sitemap provider for `@nuxtjs/seo`        |
 
 ---
 
-## Codebase Architecture & API Reference
+## Code Signing & Release Setup
 
-### Project Structure
+### Desktop Updater (Minisign)
 
-```
-├── app/                  # Nuxt 3/4 Application Layer
-│   ├── assets/           # Icons and style assets
-│   ├── components/       # Vue components (AppInstallPrompt, etc.)
-│   ├── composables/      # useAPI, useAppUpdater
-│   ├── middleware/       # Route navigation guards (auth, guest)
-│   ├── pages/            # File-based routing (index, auth/signin, auth/signup)
-│   ├── plugins/          # Nuxt plugins (api client, native links handler)
-│   └── app.vue           # Root component (SEO, schema, service worker, auto-updater)
-├── server/               # Nitro Server Engine
-│   ├── api/              # API Endpoints (health, user, push notifications, sitemap)
-│   ├── emails/           # Transactional email definitions & templates
-│   ├── database/         # Drizzle ORM schema, migrations & seed script
-│   ├── mcp/              # Model Context Protocol tools (defineMcpTool)
-│   ├── middleware/       # Server request middleware (auth verification)
-│   ├── routes/           # Server routes (Google OAuth callback, Email OTP)
-│   └── utils/            # Drizzle client instance, Notion integration, helpers
-├── shared/               # Universal code shared between client and server
-│   ├── types/            # Zod validation schemas (emailFormSchema, userFormSchema)
-│   └── utils/            # Case conversion and shared utilities
-├── drizzle.config.ts     # Drizzle Kit configuration (SQLite/libSQL default)
-├── public/               # Static assets & Service Worker scripts (sw-main.ts, sw-push.ts)
-├── src-tauri/            # Tauri 2 native desktop and mobile configuration
-└── test/                 # Test suites (k6 load testing, Vitest unit tests)
-```
+1. Generate keypair: `bunx @tauri-apps/cli signer generate -w ./src-tauri/app-sign.key`
+2. Paste the public key into `src-tauri/tauri.conf.json` under `plugins.updater.pubkey`.
+3. Add `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` to GitHub repository secrets.
 
-### Key Composables
+### Android Release Keystore
 
-#### `useAppUpdater(options?: UseAppUpdaterOptions)`
-
-Configures desktop background update checking and installation via `@tauri-apps/plugin-updater`.
-
-- **Options Interface**:
-  ```ts
-  interface UseAppUpdaterOptions {
-    checkOnStartup?: boolean // Default: true
-    autoInstall?: boolean // Default: false
-  }
-  ```
-- **Returns**:
-  ```ts
-  {
-    isChecking: Ref<boolean>,
-    isDownloading: Ref<boolean>,
-    updateAvailable: Ref<boolean>,
-    progress: Ref<number>,
-    error: Ref<string | null>,
-    version: Ref<string | null>,
-    releaseNotes: Ref<string | null>,
-    checkForUpdates: () => Promise<void>,
-    downloadAndInstall: () => Promise<void>
-  }
-  ```
-
-#### `useAPI(url, options)`
-
-Custom wrapper over Nuxt's `createUseFetch` automatically pre-pending `runtimeConfig.public.siteUrl` as the base API URL.
-
-### Server API Endpoints
-
-| Endpoint                                 |  Method  |  Authentication  | Description                                                                                 |
-| :--------------------------------------- | :------: | :--------------: | :------------------------------------------------------------------------------------------ |
-| `/api/health`                            |  `GET`   |      Public      | Returns server health status, build time, and host node identifier.                         |
-| `/auth/google`                           |  `GET`   |      Public      | Initiates Google OAuth 2.0 flow; syncs user profile with Notion and issues session cookie.  |
-| `/auth/email`                            |  `POST`  |      Public      | Handles two-stage passwordless login: generates 8-char OTP, sends email, and validates OTP. |
-| `/api/user`                              |  `POST`  |     Required     | Validates input against `userFormSchema` and updates profile in Notion.                     |
-| `/api/notification/push/subscribe`       |  `POST`  |      Public      | Saves browser `PushSubscription` into storage (`data:subscription:notification`).           |
-| `/api/notification/push/send`            |  `POST`  | Internal / Admin | Broadcasts a push notification to all stored subscribers.                                   |
-| `/api/notification/push/:id/send`        |  `POST`  | Internal / Admin | Sends a push notification to a specific subscription ID.                                    |
-| `/api/notification/push/:id/unsubscribe` | `DELETE` |      Public      | Removes a push notification subscription by ID.                                             |
-| `/api/__sitemap__/urls`                  |  `GET`   |      Public      | Dynamic sitemap URL provider consumed by `@nuxtjs/seo`.                                     |
-
----
-
-## Desktop & Mobile Release Signing
-
-### 1. Desktop Updater Signing (Tauri)
-
-The desktop updater verifies update bundles cryptographically before installation.
-
-1. **Generate Minisign Keypair**:
-   ```bash
-   bun x @tauri-apps/cli signer generate -w ./src-tauri/app-sign.key
-   ```
-2. **Configure Public Key**:
-   Paste the generated public key into `src-tauri/tauri.conf.json`:
-   ```json
-   {
-     "plugins": {
-       "updater": {
-         "pubkey": "YOUR_GENERATED_PUBLIC_KEY",
-         "endpoints": ["https://github.com/<OWNER>/<REPO>/releases/latest/download/latest.json"]
-       }
-     }
-   }
-   ```
-3. **Configure CI Secrets**:
-   Save the private key and password as GitHub repository secrets:
-   - `TAURI_SIGNING_PRIVATE_KEY`: Complete content of `./src-tauri/app-sign.key`
-   - `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`: Passphrase used when generating the key (leave blank if none).
-
-### 2. Android Keystore Signing
-
-1. **Generate Keystore**:
-   ```bash
-   cd src-tauri/gen/android
-   keytool -genkey -v -keystore release-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias release-key
-   ```
-2. **Export Keystore to Base64 (for CI)**:
-   ```bash
-   cat release-keystore.jks | base64
-   ```
-3. **Local Android Development**:
-   Create `src-tauri/gen/android/keystore.properties`:
-   ```properties
-   keyAlias=release-key
-   password=YOUR_KEYSTORE_PASSWORD
-   storeFile=../release-keystore.jks
-   ```
-4. **Re-initialize Android (if modifying bundle ID)**:
-   ```bash
-   rm -rf src-tauri/gen/android
-   bun tauri android init
-   ```
-
----
-
-## Environment Variables
-
-Configure the following environment variables in `.env` (development) and your production deployment:
-
-| Variable                                  |  Type   | Required | Description                                                                                             |
-| :---------------------------------------- | :-----: | :------: | :------------------------------------------------------------------------------------------------------ |
-| `NODE_ENV`                                | String  |   Yes    | Runtime environment (`development` \| `production`).                                                    |
-| `NUXT_PUBLIC_SITE_URL`                    |   URL   |   Yes    | Canonical public URL of the application.                                                                |
-| `NUXT_APP_SECRET`                         | String  |   Yes    | At least 32-character secret (`openssl rand -base64 32`) used for session sealing and OG image signing. |
-| `NUXT_OAUTH_GOOGLE_CLIENT_ID`             | String  | Optional | Google Cloud OAuth Client ID for social authentication.                                                 |
-| `NUXT_OAUTH_GOOGLE_CLIENT_SECRET`         | String  | Optional | Google Cloud OAuth Client Secret.                                                                       |
-| `NUXT_OAUTH_GOOGLE_REDIRECT_URL`          |   URL   | Optional | Authorized OAuth redirect URL.                                                                          |
-| `DATABASE_URL`                            | String  |   Yes    | Drizzle/libSQL connection string (e.g. `file:./dev.db`).                                                |
-| `NOTION_API_KEY`                          | String  | Optional | Notion Integration token for user profile database persistence.                                         |
-| `NUXT_PRIVATE_NOTION_DB_ID`               | JSON/ID | Optional | Target Notion Database ID mapping for user storage.                                                     |
-| `NUXT_PRIVATE_EMAIL_API_URL`              |   URL   | Optional | Endpoint URL for email dispatch API (e.g. Resend, webhook, or custom email service).                    |
-| `NUXT_PRIVATE_EMAIL_API_KEY`              | String  | Optional | API key / Bearer token used for authenticating with the email dispatch API.                             |
-| `NUXT_PUBLIC_VAPID_KEY`                   | String  | Optional | Public VAPID key for Web Push client subscription.                                                      |
-| `NUXT_PRIVATE_VAPID_KEY`                  | String  | Optional | Private VAPID key for signing web push payloads.                                                        |
-| `NUXT_PRIVATE_VAPID_SUBJECT`              | String  | Optional | `mailto:` address associated with VAPID keys.                                                           |
-| `NUXT_PRIVATE_SERVER_VALIDATION_KEY`      | String  | Optional | Bearer token used by server auth middleware for protected internal endpoints.                           |
-| `NUXT_PUBLIC_SCRIPTS_GOOGLE_ANALYTICS_ID` | String  | Optional | Google Analytics Measurement ID (e.g. `G-XXXXXXXXXX`).                                                  |
+1. Generate keystore: `cd src-tauri/gen/android && keytool -genkey -v -keystore release-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias release-key`
+2. Base64-encode `release-keystore.jks` into `ANDROID_KEY_BASE64`, and set `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`.
+3. For local Android builds, create `src-tauri/gen/android/keystore.properties` with `keyAlias`, `password`, and `storeFile=../release-keystore.jks`.
 
 ### GitHub Actions Secrets & Variables
 
-Configure these settings under **Settings > Secrets and variables > Actions** for automated CI/CD:
-
-| Name                                 |   Type   | Description                                                  |
-| :----------------------------------- | :------: | :----------------------------------------------------------- |
-| `USERNAME`                           | Variable | GitHub / Container registry username.                        |
-| `SITE_URL`                           | Variable | Production site URL passed to Docker and Tauri builds.       |
-| `DATABASE_URL`                       | Variable | Database connection string used during integration tests.    |
-| `GH_PAT`                             |  Secret  | GitHub Personal Access Token for changelog release creation. |
-| `TAURI_SIGNING_PRIVATE_KEY`          |  Secret  | Private key for signing Tauri desktop updater binaries.      |
-| `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` |  Secret  | Password for the Tauri updater private key.                  |
-| `ANDROID_KEY_ALIAS`                  |  Secret  | Key alias name in `release-keystore.jks`.                    |
-| `ANDROID_KEY_PASSWORD`               |  Secret  | Password for the Android release keystore.                   |
-| `ANDROID_KEY_BASE64`                 |  Secret  | Base64-encoded string of `release-keystore.jks`.             |
+| Name                                 |   Type   | Description                                         |
+| :----------------------------------- | :------: | :-------------------------------------------------- |
+| `USERNAME`                           | Variable | Container registry username                         |
+| `SITE_URL`                           | Variable | Production site URL passed to Docker & Tauri builds |
+| `DATABASE_URL`                       | Variable | Database connection string for CI                   |
+| `GH_PAT`                             |  Secret  | GitHub token for release creation                   |
+| `TAURI_SIGNING_PRIVATE_KEY`          |  Secret  | Minisign private key for desktop updater bundles    |
+| `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` |  Secret  | Passphrase for the Minisign private key             |
+| `ANDROID_KEY_ALIAS`                  |  Secret  | Alias inside `release-keystore.jks`                 |
+| `ANDROID_KEY_PASSWORD`               |  Secret  | Keystore password                                   |
+| `ANDROID_KEY_BASE64`                 |  Secret  | Base64-encoded `release-keystore.jks`               |
 
 ---
 
-## Production Deployment
+## Docker Deployment
 
-### Docker Container
+### Environment Setup
 
-The project includes an optimized multi-stage `Dockerfile` running on `oven/bun:1-alpine`.
+Copy `.env.example` to `.env` and populate values (generate `NUXT_APP_SECRET` with `openssl rand -base64 32`):
+
+| Variable                                  | Required | Description                                             |
+| :---------------------------------------- | :------: | :------------------------------------------------------ |
+| `NODE_ENV`                                |   Yes    | Runtime environment (`development` \| `production`)     |
+| `NUXT_PUBLIC_SITE_URL`                    |   Yes    | Canonical public URL                                    |
+| `NUXT_APP_SECRET`                         |   Yes    | ≥ 32-char secret for session sealing & OG image signing |
+| `NUXT_OAUTH_GOOGLE_CLIENT_ID`             | Optional | Google OAuth Client ID                                  |
+| `NUXT_OAUTH_GOOGLE_CLIENT_SECRET`         | Optional | Google OAuth Client Secret                              |
+| `NUXT_OAUTH_GOOGLE_REDIRECT_URL`          | Optional | Authorized OAuth redirect URL                           |
+| `DATABASE_URL`                            |   Yes    | Drizzle/libSQL connection string (e.g. `file:./dev.db`) |
+| `NOTION_API_KEY`                          | Optional | Notion integration token                                |
+| `NUXT_PRIVATE_NOTION_DB_ID`               | Optional | Target Notion database ID mapping                       |
+| `NUXT_PRIVATE_EMAIL_API_URL`              | Optional | External email API endpoint for OTP dispatch            |
+| `NUXT_PRIVATE_EMAIL_API_KEY`              | Optional | Bearer token for the email API                          |
+| `NUXT_PUBLIC_VAPID_KEY`                   | Optional | Public VAPID key for Web Push                           |
+| `NUXT_PRIVATE_VAPID_KEY`                  | Optional | Private VAPID key for signing Web Push payloads         |
+| `NUXT_PRIVATE_VAPID_SUBJECT`              | Optional | `mailto:` VAPID subject address                         |
+| `NUXT_PRIVATE_SERVER_VALIDATION_KEY`      | Optional | Bearer token for protected internal endpoints           |
+| `NUXT_PUBLIC_SCRIPTS_GOOGLE_ANALYTICS_ID` | Optional | Google Analytics Measurement ID                         |
+
+### Local Build & Test (`docker-compose.yml`)
 
 ```bash
-# Build the container image
-bun run docker:build
-
-# Run the container locally on port 4000
-bun run docker:start
-```
-
-### Docker Compose (Local Build & Test)
-
-Use `docker-compose.yml` to build and test locally on port `4000` (reads explicit environment mappings from `.env`):
-
-```bash
-# Validate compose configs
+# Validate both compose files with zero missing-var warnings
 docker compose --env-file .env.example config --quiet
 docker compose --env-file .env.example -f docker-compose.prod.yml config --quiet
 
-# Build and start locally
+# Build and start locally on http://localhost:4000
 docker compose up -d --build
 docker compose ps
+curl http://localhost:4000/api/health
 ```
 
-### Docker Swarm Stack (Production)
+### Production Swarm Stack (`docker-compose.prod.yml`)
 
-The production stack configuration is defined in `docker-compose.prod.yml`:
+> [!NOTE]
+> Docker Swarm ignores `.env` files — export your environment variables into the shell before deploying.
 
-1. **Initialize Swarm on Manager Node**:
-   ```bash
-   docker swarm init --advertise-addr <MANAGER-IP>
-   ```
-2. **Create Persistent Data Directory on Host**:
-   ```bash
-   mkdir -p /root/nuxtemplate/.data
-   ```
-3. **Export `.env` & Deploy the Stack** (Swarm ignores `.env` files):
-   ```bash
-   set -a; source .env; set +a
-   docker stack deploy --compose-file docker-compose.prod.yml nuxtemplate
-   ```
-4. **Scale Services**:
-   ```bash
-   docker service scale nuxtemplate_app=2
-   ```
+```bash
+docker swarm init --advertise-addr <MANAGER-IP>
+mkdir -p /root/nuxtemplate/.data
+set -a; source .env; set +a
+docker stack deploy --compose-file docker-compose.prod.yml nuxtemplate
+```
+
+- **Builder stage**: Installs Node 24 alongside Bun in `oven/bun:1-alpine`, runs `bun install --frozen-lockfile --ignore-scripts`, declares `ARG SITE_URL`, and builds with `NITRO_PRESET=bun` under Node.
+- **Non-root runner**: Runs as `USER bun` with `COPY --from=builder --chown=bun:bun /app/.output ./.output` and a built-in `HEALTHCHECK` against `http://127.0.0.1:3000/api/health`.
+- **Explicit env mapping**: Both Compose files map every required key explicitly via `${VAR}` (no `env_file:` or `:-` defaults).
 
 ---
 
-## Development
-
 <details>
-<summary><strong>Available Scripts & Tasks</strong></summary>
+<summary><strong>Local Development &amp; Architecture Notes</strong></summary>
 
-All scripts are executed using Bun:
-
-| Script                       | Command                                              | Purpose                                                    |
-| :--------------------------- | :--------------------------------------------------- | :--------------------------------------------------------- |
-| `bun run dev`                | `nuxt dev`                                           | Start Nuxt development server with hot-module replacement. |
-| `bun run build`              | `nuxt build`                                         | Build the full-stack Nuxt application for production.      |
-| `bun run generate`           | `nuxt generate`                                      | Prerender static HTML for distribution (used by Tauri).    |
-| `bun run preview`            | `nuxt preview`                                       | Locally preview the production build output.               |
-| `bun run start`              | `node --env-file=.env.prod .output/server/index.mjs` | Start production server with environment variables.        |
-| `bun run clean`              | `nuxt cleanup && (cd src-tauri && cargo clean)`      | Clean Nuxt build cache and Cargo artifacts.                |
-| `bun run lint`               | `eslint . --fix`                                     | Lint codebase with ESLint and auto-fix violations.         |
-| `bun run format`             | `prettier . --write`                                 | Format code using Prettier with Tailwind CSS sorting.      |
-| `bun run detect`             | `gitleaks git --verbose`                             | Scan commit history for secrets using Gitleaks.            |
-| `bun run test`               | `vitest`                                             | Run unit and component test suites with Vitest.            |
-| `bun run test:watch`         | `vitest --watch`                                     | Run Vitest in interactive watch mode.                      |
-| `bun run test:coverage`      | `vitest --coverage`                                  | Generate code test coverage report.                        |
-| `bun run test:unit`          | `vitest --project unit`                              | Run unit test project suite only.                          |
-| `bun run test:nuxt`          | `vitest --project nuxt`                              | Run Nuxt-specific test suite.                              |
-| `bun run test:load`          | `k6 run test/load.test.ts`                           | Execute API load testing suite with k6.                    |
-| `bun run db:generate`        | `drizzle-kit generate`                               | Generate SQL migration files from the Drizzle schema.      |
-| `bun run db:migrate`         | `drizzle-kit migrate`                                | Apply pending Drizzle migrations to the database.          |
-| `bun run db:push`            | `drizzle-kit push`                                   | Push Drizzle schema changes directly to the database.      |
-| `bun run db:pull`            | `drizzle-kit pull`                                   | Introspect existing database into a Drizzle schema.        |
-| `bun run db:seed`            | `bun server/database/seed.ts`                        | Seed initial data using the Drizzle seed script.           |
-| `bun run db:studio`          | `drizzle-kit studio`                                 | Open Drizzle Studio GUI to view and edit database data.    |
-| `bun run tauri:dev`          | `tauri dev`                                          | Launch native desktop application in development mode.     |
-| `bun run tauri:build`        | `tauri build`                                        | Build native desktop binaries for current host OS.         |
-| `bun run tauri:dev:mobile`   | `tauri android dev`                                  | Launch Android application in emulator / connected device. |
-| `bun run tauri:build:mobile` | `tauri android build`                                | Compile Android universal release APK and AAB.             |
+- **Requirements**: Bun `>= 1.5.0`, Node.js `^22.11.0 || ^24.14.0`, and Rust (`edition = "2024"`) for Tauri builds.
+- **Directory Layout**:
+  - `app/` — Nuxt 4 UI layer (`pages/`, `components/`, `composables/`, `middleware/`, `plugins/`, `assets/icons/`).
+  - `server/` — Nitro API routes, auth handlers, middleware, MCP tools, Drizzle `database/` schema/migrations/seed, and `utils/`.
+  - `shared/` — Shared Zod schemas and universal utilities.
+  - `public/` — Static assets, canonical `logo.svg`, generated `pwa/` icons & screenshots, `preview/` media, and service worker source.
+  - `src-tauri/` — Tauri 2 desktop and Android configuration, capabilities, and generated icons.
+- **Git Hooks & Code Style**: Husky runs Gitleaks secret scanning, ESLint, Prettier (with Tailwind plugin), and Commitlint (Conventional Commits) on commit.
 
 </details>
 
@@ -385,7 +236,7 @@ All scripts are executed using Bun:
 
 ## License
 
-Published under the [MIT](https://github.com/shba007/nuxtemplate/blob/main/LICENSE) license.
+Published under the [MIT](./LICENSE) license.
 
 <br>
 
