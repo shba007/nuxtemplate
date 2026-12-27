@@ -255,24 +255,24 @@ The desktop updater verifies update bundles cryptographically before installatio
 
 Configure the following environment variables in `.env` (development) and your production deployment:
 
-| Variable                                  |  Type   | Required | Description                                                                          |
-| :---------------------------------------- | :-----: | :------: | :----------------------------------------------------------------------------------- |
-| `NODE_ENV`                                | String  |   Yes    | Runtime environment (`development` \| `production`).                                 |
-| `DATABASE_URL`                            | String  |   Yes    | Drizzle/libSQL connection string (e.g. `file:./dev.db`).                             |
-| `NUXT_SESSION_PASSWORD`                   | String  |   Yes    | At least 32-character random string used by `nuxt-auth-utils` to seal cookies.       |
-| `NUXT_PUBLIC_SITE_URL`                    |   URL   |   Yes    | Canonical public URL of the application.                                             |
-| `NUXT_OAUTH_GOOGLE_CLIENT_ID`             | String  | Optional | Google Cloud OAuth Client ID for social authentication.                              |
-| `NUXT_OAUTH_GOOGLE_CLIENT_SECRET`         | String  | Optional | Google Cloud OAuth Client Secret.                                                    |
-| `NUXT_OAUTH_GOOGLE_REDIRECT_URL`          |   URL   | Optional | Authorized OAuth redirect URL.                                                       |
-| `NOTION_API_KEY`                          | String  | Optional | Notion Integration token for user profile database persistence.                      |
-| `NUXT_PRIVATE_NOTION_DB_ID`               | JSON/ID | Optional | Target Notion Database ID mapping for user storage.                                  |
-| `NUXT_PUBLIC_VAPID_KEY`                   | String  | Optional | Public VAPID key for Web Push client subscription.                                   |
-| `NUXT_PRIVATE_VAPID_KEY`                  | String  | Optional | Private VAPID key for signing web push payloads.                                     |
-| `NUXT_PRIVATE_VAPID_SUBJECT`              | String  | Optional | `mailto:` address associated with VAPID keys.                                        |
-| `NUXT_PUBLIC_SCRIPTS_GOOGLE_ANALYTICS_ID` | String  | Optional | Google Analytics Measurement ID (e.g. `G-XXXXXXXXXX`).                               |
-| `NUXT_OG_IMAGE_SECRET`                    | String  | Optional | Secret key for dynamic OpenGraph image signing.                                      |
-| `NUXT_PRIVATE_EMAIL_API_URL`              |   URL   | Optional | Endpoint URL for email dispatch API (e.g. Resend, webhook, or custom email service). |
-| `NUXT_PRIVATE_EMAIL_API_KEY`              | String  | Optional | API key / Bearer token used for authenticating with the email dispatch API.          |
+| Variable                                  |  Type   | Required | Description                                                                                             |
+| :---------------------------------------- | :-----: | :------: | :------------------------------------------------------------------------------------------------------ |
+| `NODE_ENV`                                | String  |   Yes    | Runtime environment (`development` \| `production`).                                                    |
+| `NUXT_PUBLIC_SITE_URL`                    |   URL   |   Yes    | Canonical public URL of the application.                                                                |
+| `NUXT_APP_SECRET`                         | String  |   Yes    | At least 32-character secret (`openssl rand -base64 32`) used for session sealing and OG image signing. |
+| `NUXT_OAUTH_GOOGLE_CLIENT_ID`             | String  | Optional | Google Cloud OAuth Client ID for social authentication.                                                 |
+| `NUXT_OAUTH_GOOGLE_CLIENT_SECRET`         | String  | Optional | Google Cloud OAuth Client Secret.                                                                       |
+| `NUXT_OAUTH_GOOGLE_REDIRECT_URL`          |   URL   | Optional | Authorized OAuth redirect URL.                                                                          |
+| `DATABASE_URL`                            | String  |   Yes    | Drizzle/libSQL connection string (e.g. `file:./dev.db`).                                                |
+| `NOTION_API_KEY`                          | String  | Optional | Notion Integration token for user profile database persistence.                                         |
+| `NUXT_PRIVATE_NOTION_DB_ID`               | JSON/ID | Optional | Target Notion Database ID mapping for user storage.                                                     |
+| `NUXT_PRIVATE_EMAIL_API_URL`              |   URL   | Optional | Endpoint URL for email dispatch API (e.g. Resend, webhook, or custom email service).                    |
+| `NUXT_PRIVATE_EMAIL_API_KEY`              | String  | Optional | API key / Bearer token used for authenticating with the email dispatch API.                             |
+| `NUXT_PUBLIC_VAPID_KEY`                   | String  | Optional | Public VAPID key for Web Push client subscription.                                                      |
+| `NUXT_PRIVATE_VAPID_KEY`                  | String  | Optional | Private VAPID key for signing web push payloads.                                                        |
+| `NUXT_PRIVATE_VAPID_SUBJECT`              | String  | Optional | `mailto:` address associated with VAPID keys.                                                           |
+| `NUXT_PRIVATE_SERVER_VALIDATION_KEY`      | String  | Optional | Bearer token used by server auth middleware for protected internal endpoints.                           |
+| `NUXT_PUBLIC_SCRIPTS_GOOGLE_ANALYTICS_ID` | String  | Optional | Google Analytics Measurement ID (e.g. `G-XXXXXXXXXX`).                                                  |
 
 ### GitHub Actions Secrets & Variables
 
@@ -306,7 +306,21 @@ bun run docker:build
 bun run docker:start
 ```
 
-### Docker Swarm Stack
+### Docker Compose (Local Build & Test)
+
+Use `docker-compose.yml` to build and test locally on port `4000` (reads explicit environment mappings from `.env`):
+
+```bash
+# Validate compose configs
+docker compose --env-file .env.example config --quiet
+docker compose --env-file .env.example -f docker-compose.prod.yml config --quiet
+
+# Build and start locally
+docker compose up -d --build
+docker compose ps
+```
+
+### Docker Swarm Stack (Production)
 
 The production stack configuration is defined in `docker-compose.prod.yml`:
 
@@ -318,8 +332,9 @@ The production stack configuration is defined in `docker-compose.prod.yml`:
    ```bash
    mkdir -p /root/nuxtemplate/.data
    ```
-3. **Deploy the Stack**:
+3. **Export `.env` & Deploy the Stack** (Swarm ignores `.env` files):
    ```bash
+   set -a; source .env; set +a
    docker stack deploy --compose-file docker-compose.prod.yml nuxtemplate
    ```
 4. **Scale Services**:
