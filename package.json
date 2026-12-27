@@ -1,28 +1,22 @@
 {
   "name": "nuxtemplate",
   "version": "0.2.18",
+  "private": true,
   "description": "Nuxt + Typescript + Tailwind + Tauri Template",
-  "author": "Shirsendu Bairagi <shirsendu2001@gmail.com>",
   "license": "MIT",
+  "author": "Shirsendu Bairagi <shirsendu2001@gmail.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/shba007/nuxtemplate.git"
   },
   "type": "module",
-  "private": true,
-  "engines": {
-    "node": "^22.11.0 || ^24.14.0",
-    "pnpm": "^9.15.0 || ^10.2.0 || ^11.0.0",
-    "bun": "^1.2.9"
-  },
-  "packageManager": "bun@1.5.0",
   "scripts": {
     "prepare": "husky || true",
     "postinstall": "nuxt prepare",
     "dev": "nuxt dev",
-    "detect": "gitleaks git --verbose",
-    "lint": "eslint . --fix",
-    "format": "prettier . --write",
+    "detect": "betterleaks git",
+    "lint": "vp lint . --fix",
+    "format": "vp fmt .",
     "test:load": "k6 run tests/load.test.ts",
     "build": "nuxt build",
     "generate": "nuxt generate",
@@ -53,7 +47,6 @@
     "@hannoeru/nuxt-otel": "^0.0.8",
     "@libsql/client": "^0.18.0",
     "@notionhq/client": "^5.35.2",
-    "@nuxt/eslint": "^1.17.0",
     "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.5",
     "@nuxt/image": "^2.2.1",
@@ -92,18 +85,22 @@
     "@types/k6": "^2.4.1",
     "@vue/test-utils": "^2.6.0",
     "drizzle-kit": "^0.31.11",
-    "eslint": "^10.17.0",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
     "playwright-core": "^1.66.1",
-    "prettier": "^3.10.3",
-    "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "~6.0.3",
+    "vite-plus": "^1.12.0",
     "vitest": "^5.1.2",
     "workbox-precaching": "^7.4.1",
     "workbox-routing": "^7.4.1",
     "workbox-strategies": "^7.4.1"
   },
+  "engines": {
+    "bun": "^1.2.9",
+    "node": "^22.11.0 || ^24.14.0",
+    "pnpm": "^9.15.0 || ^10.2.0 || ^11.0.0"
+  },
+  "packageManager": "bun@1.5.0",
   "trustedDependencies": [
     "@parcel/watcher",
     "esbuild",

@@ -228,7 +228,7 @@ docker stack deploy --compose-file docker-compose.prod.yml nuxtemplate
   - `shared/` — Shared Zod schemas and universal utilities.
   - `public/` — Static assets, canonical `logo.svg`, generated `pwa/` icons & screenshots, `preview/` media, and service worker source.
   - `src-tauri/` — Tauri 2 desktop and Android configuration, capabilities, and generated icons.
-- **Git Hooks & Code Style**: Husky runs Gitleaks secret scanning, ESLint, Prettier (with Tailwind plugin), and Commitlint (Conventional Commits) on commit.
+- **Git Hooks & Code Style**: Husky runs Betterleaks secret scanning, Oxlint, Oxfmt (via Vite-Plus), and Commitlint (Conventional Commits) on commit.
 
 </details>
 

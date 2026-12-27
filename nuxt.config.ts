@@ -37,7 +37,6 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: [
     // '@hannoeru/nuxt-otel',
-    '@nuxt/eslint',
     '@nuxt/fonts',
     '@nuxt/icon',
     '@nuxt/image',
