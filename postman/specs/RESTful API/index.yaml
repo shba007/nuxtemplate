@@ -588,7 +588,7 @@ components:
     session:
       type: apiKey
       in: cookie
-      name: nuxt-session
+      name: nuxt-auth-session
       description: Sealed session cookie set by either sign-in route.
     serverToken:
       type: http

@@ -13,7 +13,7 @@ const databaseClientSingleton = () => {
   }
 }
 
-// eslint-disable-next-line no-shadow-restricted-names
+// eslint-disable-next-line no-shadow-restricted-names -- types the global that keeps one database pool across dev reloads
 declare const globalThis: {
   dbGlobal: ReturnType<typeof databaseClientSingleton>
 } & typeof global
