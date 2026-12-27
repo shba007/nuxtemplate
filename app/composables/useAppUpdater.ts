@@ -71,7 +71,6 @@ export function useAppUpdater(options: UseAppUpdaterOptions = { checkOnStartup: 
         }
       })
 
-      // Restart application to apply changes
       await relaunch()
     } catch (err) {
       error.value = err instanceof Error ? err.message : String(err)

@@ -9,7 +9,6 @@ export default defineNuxtPlugin(() => {
 
     const href = anchor.getAttribute('href') ?? ''
 
-    // Intercept mailto: and tel: only
     if (href.startsWith('mailto:') || href.startsWith('tel:')) {
       e.preventDefault()
       await open(href)

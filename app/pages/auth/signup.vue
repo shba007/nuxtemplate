@@ -68,7 +68,6 @@ async function onSubmit() {
 
         <form class="flex flex-col gap-5" novalidate @submit.prevent="onSubmit">
           <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <!-- Name -->
             <div class="flex flex-col gap-1.5">
               <label for="name" class="text-xs font-semibold after:ml-0.5 after:text-alert-500 after:content-['*']">Full name</label>
               <input
@@ -82,7 +81,6 @@ async function onSubmit() {
               <p v-if="showError('name')" class="text-xs text-alert-500">{{ r$.name.$errors[0] }}</p>
             </div>
 
-            <!-- DOB -->
             <div class="flex flex-col gap-1.5">
               <label for="dob" class="text-xs font-semibold after:ml-0.5 after:text-alert-500 after:content-['*']">Date of birth</label>
               <input
@@ -94,7 +92,6 @@ async function onSubmit() {
               <p v-if="showError('dob')" class="text-xs text-alert-500">{{ r$.dob.$errors[0] }}</p>
             </div>
 
-            <!-- Gender -->
             <fieldset class="flex flex-col gap-1.5">
               <legend class="text-xs font-semibold after:ml-0.5 after:text-alert-500 after:content-['*']">Gender</legend>
               <div class="grid grid-cols-3 gap-2">
@@ -114,7 +111,6 @@ async function onSubmit() {
               <p v-if="showError('gender')" class="text-xs text-alert-500">{{ r$.gender.$errors[0] }}</p>
             </fieldset>
 
-            <!-- Phone -->
             <div class="flex flex-col gap-1.5">
               <label for="phone" class="text-xs font-semibold after:ml-0.5 after:text-alert-500 after:content-['*']">Phone</label>
               <input

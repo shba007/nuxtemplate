@@ -55,14 +55,11 @@ async function onEmailSignIn() {
           </div>
         </header>
 
-        <!-- Google sign-in -->
-        <!-- eslint-disable link-checker/valid-route -->
         <NuxtLink
           to="/auth/google"
           external
           class="flex w-full items-center justify-center gap-2 rounded-md border border-black/20 bg-white px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 dark:border-white/25 dark:bg-black dark:text-white dark:hover:bg-neutral-900 dark:focus:ring-white dark:focus:ring-offset-black"
           aria-label="Sign in with Google">
-          <!-- eslint-enable link-checker/valid-route -->
           <NuxtIcon name="local:google" class="text-[16px]" aria-hidden="true" />
           <span>Sign in with Google</span>
         </NuxtLink>
@@ -74,7 +71,6 @@ async function onEmailSignIn() {
         </div>
 
         <form class="flex flex-col gap-4" novalidate @submit.prevent="onEmailSignIn">
-          <!-- Email field -->
           <div class="flex flex-col gap-1.5">
             <label for="email" class="text-xs font-semibold">Email</label>
             <input
@@ -89,7 +85,6 @@ async function onEmailSignIn() {
             <p v-if="showError('email')" class="text-xs text-alert-500">{{ r$.email.$errors[0] }}</p>
           </div>
 
-          <!-- OTP field -->
           <div v-if="isOTPSent" class="flex flex-col gap-1.5">
             <label for="otp" class="text-xs font-semibold">One-Time Passcode (OTP)</label>
             <input

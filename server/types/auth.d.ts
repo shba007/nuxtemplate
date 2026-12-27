@@ -8,14 +8,6 @@ declare module '#auth-utils' {
     updatedAt: string
     isProfileComplete: boolean
   }
-
-  /*  interface UserSession {
-     // Add your own fields
-   }
- 
-   interface SecureSessionData {
-     // Add your own fields
-   } */
 }
 
 export {}

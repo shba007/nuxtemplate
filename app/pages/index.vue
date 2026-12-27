@@ -43,12 +43,10 @@ const loggedInDate = computed(() => {
 
 <template>
   <div class="relative flex min-h-screen flex-col bg-white text-black dark:bg-black dark:text-white">
-    <!-- Subtle architectural grid -->
     <div
       aria-hidden="true"
       class="pointer-events-none fixed inset-0 bg-[linear-gradient(rgba(0,0,0,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.04)_1px,transparent_1px)] bg-[size:48px_48px] dark:bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)]" />
 
-    <!-- Header -->
     <header class="relative z-10 border-b border-black/10 bg-white/80 backdrop-blur-sm dark:border-white/15 dark:bg-black/80">
       <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <NuxtLink to="/" class="inline-flex items-center gap-3 text-base font-bold tracking-tight">
@@ -64,12 +62,10 @@ const loggedInDate = computed(() => {
             :title="colorMode.value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
             class="inline-flex size-8 items-center justify-center rounded-md border border-black/15 transition-colors hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-black dark:border-white/20 dark:hover:bg-neutral-900 dark:focus:ring-white"
             @click="toggleColorMode">
-            <!-- Sun (shown in dark mode) -->
             <svg v-if="colorMode.value === 'dark'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-4 shrink-0">
               <path
                 d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm0-16a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 18a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1ZM4.22 4.22a1 1 0 0 1 1.42 0l.7.7a1 1 0 0 1-1.41 1.42l-.7-.71a1 1 0 0 1 0-1.41Zm13.44 13.44a1 1 0 0 1 1.41 0l.71.7a1 1 0 0 1-1.42 1.42l-.7-.71a1 1 0 0 1 0-1.41ZM2 12a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm18 0a1 1 0 0 1 1-1h1a1 1 0 1 1 0 2h-1a1 1 0 0 1-1-1ZM4.22 19.78a1 1 0 0 1 0-1.42l.71-.7a1 1 0 1 1 1.41 1.41l-.7.71a1 1 0 0 1-1.42 0ZM17.66 6.34a1 1 0 0 1 0-1.41l.7-.71a1 1 0 1 1 1.42 1.42l-.71.7a1 1 0 0 1-1.41 0Z" />
             </svg>
-            <!-- Moon (shown in light mode) -->
             <svg v-else viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="size-4 shrink-0">
               <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
             </svg>
@@ -98,10 +94,8 @@ const loggedInDate = computed(() => {
       </div>
     </header>
 
-    <!-- Main Hero -->
     <main class="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center px-6 py-16">
       <div class="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12">
-        <!-- Left Copy -->
         <div class="lg:col-span-7">
           <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-black/20 px-3 py-1 text-xs font-semibold dark:border-white/25">
             <span class="size-1.5 rounded-full bg-black dark:bg-white" aria-hidden="true" />
@@ -179,7 +173,6 @@ const loggedInDate = computed(() => {
           </div>
         </div>
 
-        <!-- Right Spec Card -->
         <div class="rounded-lg border border-black/15 bg-white p-6 dark:border-white/20 dark:bg-black lg:col-span-5">
           <div class="flex items-center gap-4 border-b border-black/10 pb-5 dark:border-white/15">
             <img src="/logo.svg" alt="NuxTemplate mark" width="52" height="52" class="shrink-0 dark:invert" />
