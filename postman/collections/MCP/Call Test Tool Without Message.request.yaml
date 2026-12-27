@@ -1,0 +1,23 @@
+$kind: mcp-request
+name: Call Test Tool Without Message
+transport: sse
+url: '{{base_url}}/mcp'
+order: 3000
+message: |-
+  {
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tools/call",
+    "params": {
+      "name": "test",
+      "arguments": {}
+    }
+  }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Reports a tool error", function () {
+        pm.expect(pm.response.result.isError).to.eql(true);
+        pm.expect(pm.response.result.content[0].text).to.include("Input validation error");
+      });

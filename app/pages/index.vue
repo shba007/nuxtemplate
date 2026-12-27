@@ -3,7 +3,7 @@ const title = `NuxTemplate`
 const description = `Nuxt + Typescript + Tailwind + Tauri Template`
 
 const {
-  public: { siteUrl },
+  public: { siteUrl, version },
 } = useRuntimeConfig()
 const imageUrl = `${siteUrl}/preview/landscape-1.png`
 
@@ -55,7 +55,7 @@ const loggedInDate = computed(() => {
         </NuxtLink>
 
         <div class="flex items-center gap-2">
-          <span class="hidden rounded-sm border border-black/15 px-2 py-0.5 text-xs font-semibold dark:border-white/20 sm:inline-block">v0.2.16</span>
+          <span class="hidden rounded-sm border border-black/15 px-2 py-0.5 text-xs font-semibold dark:border-white/20 sm:inline-block">v{{ version }}</span>
           <button
             type="button"
             :aria-label="colorMode.value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"

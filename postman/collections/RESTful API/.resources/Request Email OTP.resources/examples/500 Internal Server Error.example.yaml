@@ -1,0 +1,33 @@
+$kind: http-example
+name: 500 Internal Server Error
+request:
+  method: POST
+  url: '{{base_url}}/auth/email'
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "dev@example.com"
+      }
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": true,
+        "url": "http://localhost:4000/auth/email",
+        "statusCode": 500,
+        "statusMessage": "Some Unknown Error Found",
+        "message": "Some Unknown Error Found"
+      }
+order: 4000

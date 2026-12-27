@@ -1,0 +1,15 @@
+$kind: http-request
+name: Unsubscribe From Push
+method: DELETE
+url: '{{base_url}}/api/notification/push/{{subscription_id}}/unsubscribe'
+order: 10000
+headers:
+  - key: Accept
+    value: application/json
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200", function () {
+        pm.response.to.have.status(200);
+      });

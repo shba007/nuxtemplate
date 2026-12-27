@@ -1,0 +1,21 @@
+type: dataset
+name: "Profile Validation"
+id: 4416399d-4616-46ad-8d30-fa5842a3cc90
+description: "Valid, boundary, and invalid profiles for POST /api/user without a session; no row can save a profile"
+data_dir: .resources
+sources:
+  - from: embedded_datasource
+    datasource:
+      name: cases
+      id: 3fd36612-ec9c-43ba-a9e0-969873ebb7a4
+      format: csv
+      source_type: static
+      location:
+        type: local_filesystem
+        value: .resources/cases.csv
+views:
+  - from: embedded_view
+    view:
+      name: All Cases
+      id: 7a1c6269-8ece-4f7a-90ba-ed1be0520f0c
+      query: SELECT label, COALESCE(name, '') AS name, COALESCE(CAST(dob AS VARCHAR), '') AS dob, gender, CAST(phone AS VARCHAR) AS phone, expected_status FROM cases

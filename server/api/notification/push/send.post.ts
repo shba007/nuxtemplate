@@ -1,22 +1,16 @@
-import type { NotificationSubscription } from './subscribe.post'
 import { sendPushNotification } from './[id]/send.post'
-
-interface PushNotification {
-  title: string
-  body: string
-  url: string
-  icon?: string
-}
 
 export default defineEventHandler(async (event) => {
   try {
-    const body = await readBody<PushNotification>(event)
+    requireServerToken(event)
+
+    const body = await readValidBody(event, pushNotificationSchema)
     const notificationStorage = useStorage<NotificationSubscription>('data:subscription:notification')
 
     const subscriptions = (await notificationStorage.getItems(await notificationStorage.getKeys())).flatMap(({ value }) => value)
-    await sendPushNotification(body, subscriptions)
+    const success = await sendPushNotification(body, subscriptions)
 
-    return { success: true }
+    return { success }
   } catch (error: unknown) {
     if (error instanceof Error && 'statusCode' in error) {
       throw error

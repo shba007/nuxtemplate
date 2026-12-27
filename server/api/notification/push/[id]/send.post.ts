@@ -1,20 +1,12 @@
-import webpush from 'web-push'
-import type { NotificationSubscription } from '../subscribe.post'
-
-interface PushNotification {
-  title: string
-  body: string
-  url: string
-  icon?: string
-}
+import { sendNotification, setVapidDetails } from 'web-push'
 
 export async function sendPushNotification(payload: PushNotification, subscriptions: NotificationSubscription[]) {
   try {
     const config = useRuntimeConfig()
 
-    webpush.setVapidDetails(config.private.vapidSubject, config.public.vapidKey, config.private.vapidKey)
+    setVapidDetails(config.private.vapidSubject, config.public.vapidKey, config.private.vapidKey)
 
-    await Promise.allSettled(subscriptions.map((sub) => webpush.sendNotification(sub, JSON.stringify(payload))))
+    await Promise.allSettled(subscriptions.map((sub) => sendNotification(sub, JSON.stringify(payload))))
 
     return true
   } catch (error) {
@@ -25,14 +17,16 @@ export async function sendPushNotification(payload: PushNotification, subscripti
 
 export default defineEventHandler(async (event) => {
   try {
+    requireServerToken(event)
+
     const { id } = getRouterParams(event)
-    const body = await readBody<PushNotification>(event)
+    const body = await readValidBody(event, pushNotificationSchema)
     const notificationStorage = useStorage<NotificationSubscription>('data:subscription:notification')
 
     const subscription = (await notificationStorage.getItems(await notificationStorage.getKeys())).flatMap(({ value }) => value).filter(({ keys }) => keys.auth === id)
-    await sendPushNotification(body, subscription)
+    const success = await sendPushNotification(body, subscription)
 
-    return { success: true }
+    return { success }
   } catch (error: unknown) {
     if (error instanceof Error && 'statusCode' in error) {
       throw error

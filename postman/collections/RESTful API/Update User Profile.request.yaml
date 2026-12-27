@@ -1,0 +1,31 @@
+$kind: http-request
+name: Update User Profile
+method: POST
+url: '{{base_url}}/api/user'
+order: 6000
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "{{name}}",
+      "dob": "{{dob}}",
+      "gender": "{{gender}}",
+      "phone": "{{phone}}"
+    }
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: if (!pm.iterationData.has("expected_status") && !pm.environment.get("test_otp")) pm.execution.skipRequest();
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      const expected = pm.iterationData.has("expected_status") ? Number(pm.iterationData.get("expected_status")) : 200;
+      const label = pm.iterationData.get("label") ?? "signed-in user";
+      pm.test(`${label}: status code is ${expected}`, function () {
+        pm.response.to.have.status(expected);
+      });

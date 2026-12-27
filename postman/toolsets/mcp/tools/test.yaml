@@ -1,0 +1,17 @@
+version: 1
+id: 487b4c7c-569b-4087-bd49-267c5e4f9dab
+name: test
+title: Test
+description: A simple test tool
+inputSchema:
+  type: object
+  properties:
+    message:
+      type: string
+  required:
+    - message
+implementation:
+  type: static
+  response:
+    type: json
+    value: 'Test successful: hello'

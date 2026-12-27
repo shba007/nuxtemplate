@@ -129,6 +129,17 @@ const { isChecking, updateAvailable, progress, version, checkForUpdates, downloa
 | `/api/notification/push/:id/send`        |  `POST`  | Internal | Sends push notification to one subscription ID    |
 | `/api/notification/push/:id/unsubscribe` | `DELETE` |  Public  | Deletes a stored push subscription                |
 | `/api/__sitemap__/urls`                  |  `GET`   |  Public  | Dynamic sitemap provider for `@nuxtjs/seo`        |
+| `/mcp`                                   |  `POST`  |  Public  | MCP server exposing the `test` tool               |
+
+### Postman Workspace
+
+`postman/` holds the API collections, environments, spec, mock, dataset, and MCP toolset. Open the repository folder in Postman, or run the collection with the Postman CLI:
+
+```bash
+postman collection run "./postman/collections/RESTful API" --environment "./postman/environments/Development.environment.yaml"
+```
+
+See [`WORKSPACE-README.md`](./postman/documents/WORKSPACE-README.md) before running the sign-in and push requests, because they can reach real users and services.
 
 ---
 
@@ -184,7 +195,7 @@ Copy `.env.example` to `.env` and populate values (generate `NUXT_APP_SECRET` wi
 | `NUXT_PUBLIC_VAPID_KEY`                   | Optional | Public VAPID key for Web Push                           |
 | `NUXT_PRIVATE_VAPID_KEY`                  | Optional | Private VAPID key for signing Web Push payloads         |
 | `NUXT_PRIVATE_VAPID_SUBJECT`              | Optional | `mailto:` VAPID subject address                         |
-| `NUXT_PRIVATE_SERVER_VALIDATION_KEY`      | Optional | Bearer token for protected internal endpoints           |
+| `NUXT_PRIVATE_SERVER_VALIDATION_KEY`      | Optional | Bearer token for push sends; refused when it is empty   |
 | `NUXT_PUBLIC_SCRIPTS_GOOGLE_ANALYTICS_ID` | Optional | Google Analytics Measurement ID                         |
 
 ### Local Build & Test (`docker-compose.yml`)
@@ -208,12 +219,14 @@ curl http://localhost:4000/api/health
 ```bash
 docker swarm init --advertise-addr <MANAGER-IP>
 mkdir -p /root/nuxtemplate/.data
+chown -R 1000:1000 /root/nuxtemplate/.data
 set -a; source .env; set +a
 docker stack deploy --compose-file docker-compose.prod.yml nuxtemplate
 ```
 
 - **Builder stage**: Installs Node 24 alongside Bun in `oven/bun:1-alpine`, runs `bun install --frozen-lockfile --ignore-scripts`, declares `ARG SITE_URL`, and builds with `NITRO_PRESET=bun` under Node.
 - **Non-root runner**: Runs as `USER bun` with `COPY --from=builder --chown=bun:bun /app/.output ./.output` and a built-in `HEALTHCHECK` against `http://127.0.0.1:3000/api/health`.
+- **Persistent data**: `/app/.data` stores sign-in codes and push subscriptions; it is the `app-data` volume locally and `/root/nuxtemplate/.data` (owned by UID 1000) in production.
 - **Explicit env mapping**: Both Compose files map every required key explicitly via `${VAR}` (no `env_file:` or `:-` defaults).
 
 ---
@@ -224,9 +237,10 @@ docker stack deploy --compose-file docker-compose.prod.yml nuxtemplate
 - **Requirements**: Bun `>= 1.5.0`, Node.js `^22.11.0 || ^24.14.0`, and Rust (`edition = "2024"`) for Tauri builds.
 - **Directory Layout**:
   - `app/` — Nuxt 4 UI layer (`pages/`, `components/`, `composables/`, `middleware/`, `plugins/`, `assets/icons/`).
-  - `server/` — Nitro API routes, auth handlers, middleware, MCP tools, Drizzle `database/` schema/migrations/seed, and `utils/`.
+  - `server/` — Nitro API routes, auth handlers, MCP tools, Drizzle `database/` schema/migrations/seed, and `utils/`.
   - `shared/` — Shared Zod schemas and universal utilities.
   - `public/` — Static assets, canonical `logo.svg`, generated `pwa/` icons & screenshots, `preview/` media, and service worker source.
+  - `postman/` — Postman collections, environments, spec, mock, dataset, and MCP toolset.
   - `src-tauri/` — Tauri 2 desktop and Android configuration, capabilities, and generated icons.
 - **Git Hooks & Code Style**: Husky runs Betterleaks secret scanning, Oxlint, Oxfmt (via Vite-Plus), and Commitlint (Conventional Commits) on commit.
 

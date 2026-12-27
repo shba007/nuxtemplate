@@ -111,10 +111,8 @@ async function onEmailSignIn() {
 
         <p class="text-center text-xs text-neutral-500">
           By continuing, you agree to our
-          <!-- eslint-disable-next-line link-checker/valid-route -->
           <NuxtLink to="/terms" class="underline hover:text-black dark:hover:text-white">Terms</NuxtLink>
           and
-          <!-- eslint-disable-next-line link-checker/valid-route -->
           <NuxtLink to="/privacy" class="underline hover:text-black dark:hover:text-white">Privacy Policy</NuxtLink>.
         </p>
       </section>

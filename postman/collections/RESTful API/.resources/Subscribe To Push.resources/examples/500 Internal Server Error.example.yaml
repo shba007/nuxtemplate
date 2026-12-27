@@ -1,0 +1,38 @@
+$kind: http-example
+name: 500 Internal Server Error
+request:
+  method: POST
+  url: '{{base_url}}/api/notification/push/subscribe'
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "endpoint": "https://push.example.com/postman",
+        "expirationTime": null,
+        "keys": {
+          "p256dh": "example-public-key",
+          "auth": "postman-example"
+        }
+      }
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": true,
+        "url": "http://localhost:4000/api/notification/push/subscribe",
+        "statusCode": 500,
+        "statusMessage": "Some Unknown Error Found",
+        "message": "Some Unknown Error Found"
+      }
+order: 4000

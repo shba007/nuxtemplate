@@ -1,6 +1,5 @@
 import * as z from 'zod'
 
-/* Schema */
 export const emailFormSchema = z.object({
   email: z.email('Please enter a valid email address'),
   otp: z.string().optional(),

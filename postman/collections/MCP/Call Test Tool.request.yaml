@@ -1,0 +1,25 @@
+$kind: mcp-request
+name: Call Test Tool
+transport: sse
+url: '{{base_url}}/mcp'
+order: 2000
+message: |-
+  {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": {
+      "name": "test",
+      "arguments": {
+        "message": "hello"
+      }
+    }
+  }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Echoes the message", function () {
+        pm.expect(pm.response.result.isError).to.not.eql(true);
+        pm.expect(pm.response.result.content[0].text).to.eql("Test successful: hello");
+      });

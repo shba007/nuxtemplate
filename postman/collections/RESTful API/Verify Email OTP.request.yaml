@@ -1,0 +1,32 @@
+$kind: http-request
+name: Verify Email OTP
+method: POST
+url: '{{base_url}}/auth/email'
+order: 5000
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "{{test_email}}",
+      "otp": "{{test_otp}}"
+    }
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: if (!pm.environment.get("test_email") || !pm.environment.get("test_otp")) pm.execution.skipRequest();
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200", function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test("Session starts", function () {
+        const json = pm.response.json();
+        pm.expect(json.isSuccess).to.eql(true);
+        pm.expect(json.navigateTo).to.be.oneOf(["/auth/signup", "/dashboard"]);
+      });

@@ -1,0 +1,20 @@
+$kind: http-example
+name: 302 Consent Page
+request:
+  method: GET
+  url: '{{base_url}}/auth/google'
+  headers:
+    - key: Accept
+      value: text/html
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    - key: Location
+      value: https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=example-client-id&redirect_uri=http:%2F%2Flocalhost:4000%2Fauth%2Fgoogle&scope=email+profile&state=example-state
+    - key: Content-Type
+      value: text/html
+  body:
+    type: html
+    content: <!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=https://accounts.google.com/o/oauth2/v2/auth?response_type=code&amp;client_id=example-client-id&amp;redirect_uri=http:%2F%2Flocalhost:4000%2Fauth%2Fgoogle&amp;scope=email+profile&amp;state=example-state"></head></html>
+order: 1000

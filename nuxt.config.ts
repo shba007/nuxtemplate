@@ -1,3 +1,5 @@
+import { version } from './package.json'
+
 const host = process.env.TAURI_DEV_HOST || 'localhost'
 const port = process.env.PORT ? parseInt(process.env.PORT) : 3000
 
@@ -57,14 +59,6 @@ export default defineNuxtConfig({
         driver: 'fs',
         base: './static',
       },
-      /*  r2: {
-         driver: 's3',
-         accessKeyId: '',
-         secretAccessKey: '',
-         endpoint: '',
-         bucket: '',
-         region: '',
-       }, */
     },
   },
   routeRules: {
@@ -80,6 +74,7 @@ export default defineNuxtConfig({
       buildTime: '',
     },
     public: {
+      version,
       siteUrl: '',
       scripts: {
         googleAnalytics: {
@@ -94,6 +89,7 @@ export default defineNuxtConfig({
       vapidSubject: '',
       emailApiUrl: '',
       emailApiKey: '',
+      serverValidationKey: '',
     },
   },
   app: {

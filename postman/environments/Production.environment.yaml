@@ -1,0 +1,27 @@
+name: Production
+values:
+  - key: base_url
+    value: https://nuxtemplate.example.com
+    enabled: true
+    type: default
+    description: Cloud Docker deployment from docker-compose.prod.yml; replace the placeholder locally
+  - key: test_email
+    value: ''
+    enabled: true
+    type: default
+    description: Inbox you own; the app sends a real code to it when the email API is configured
+  - key: test_otp
+    value: ''
+    enabled: true
+    type: secret
+    description: Code received by test_email; keep the value out of Git
+  - key: server_validation_key
+    value: ''
+    enabled: true
+    type: secret
+    description: NUXT_PRIVATE_SERVER_VALIDATION_KEY on the target; keep the value out of Git
+  - key: allow_broadcast
+    value: 'false'
+    enabled: true
+    type: default
+    description: Set to true to run Send Push To All, which notifies every subscriber

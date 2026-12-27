@@ -32,7 +32,7 @@ export async function sendOtpEmail(toEmail: string, otp: string): Promise<boolea
 
 export default defineEventHandler(async (event) => {
   try {
-    const body = await readBody<{ email: string; otp?: string }>(event)
+    const body = await readValidBody(event, emailFormSchema)
     const authCodeStorage = useStorage<{ type: 'email' | 'phone'; code: string; expiresAt: number }>(`data:auth:code`)
 
     let isSuccess = false
@@ -50,6 +50,8 @@ export default defineEventHandler(async (event) => {
         throw createError({ statusCode: 400, statusMessage: 'OTP Expired' })
       } else if (authData.code !== body.otp) throw createError({ statusCode: 400, statusMessage: 'OTP Mismatched' })
       else {
+        await authCodeStorage.removeItem(body.email)
+
         isSuccess = true
         const user = await findOrCreateNotionUser({ email: body.email })
 

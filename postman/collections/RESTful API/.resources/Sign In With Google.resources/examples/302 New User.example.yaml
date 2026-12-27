@@ -1,0 +1,20 @@
+$kind: http-example
+name: 302 New User
+request:
+  method: GET
+  url: '{{base_url}}/auth/google?code=example-code&state=example-state'
+  headers:
+    - key: Accept
+      value: text/html
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    - key: Location
+      value: /auth/signup
+    - key: Content-Type
+      value: text/html
+  body:
+    type: html
+    content: <!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=/auth/signup"></head></html>
+order: 2000

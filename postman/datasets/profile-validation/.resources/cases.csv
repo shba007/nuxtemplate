@@ -1,0 +1,12 @@
+label,name,dob,gender,phone,expected_status
+valid profile,Alex Rivera,1998-05-14,male,+14155550198,401
+two-letter name,Al,1998-05-14,male,+14155550198,401
+seven-digit phone,Alex Rivera,1998-05-14,male,1234567,401
+fifteen-digit phone,Alex Rivera,1998-05-14,male,+123456789012345,401
+one-letter name,A,1998-05-14,male,+14155550198,400
+missing name,,1998-05-14,male,+14155550198,400
+missing date of birth,Alex Rivera,,male,+14155550198,400
+unknown gender,Alex Rivera,1998-05-14,unknown,+14155550198,400
+six-digit phone,Alex Rivera,1998-05-14,male,+123456,400
+sixteen-digit phone,Alex Rivera,1998-05-14,male,+1234567890123456,400
+phone with letters,Alex Rivera,1998-05-14,male,12345abc,400

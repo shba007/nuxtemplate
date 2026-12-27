@@ -1,0 +1,731 @@
+openapi: 3.1.0
+info:
+  title: RESTful API
+  version: 0.2.18
+  description: HTTP routes served by NuxTemplate.
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: http://localhost:3000
+    description: Development (bun run dev)
+  - url: http://localhost:4000
+    description: Stage (local Docker)
+tags:
+  - name: Health
+    description: Service status and build information.
+  - name: Sitemap
+    description: Dynamic sitemap entries.
+  - name: Auth
+    description: Google and email sign-in.
+  - name: User
+    description: Profile of the signed-in user.
+  - name: Push
+    description: Web Push subscriptions and notifications.
+paths:
+  /api/health:
+    get:
+      operationId: getHealth
+      summary: Get Health
+      description: Get service health and build information.
+      tags:
+        - Health
+      security: []
+      responses:
+        '200':
+          description: The request succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              examples:
+                oK:
+                  summary: OK
+                  value:
+                    status: OK
+                    version: 0.2.18
+                    buildTime: 2026-12-27T00:00:00.000Z
+                    node: 32de3825e5f4
+  /api/__sitemap__/urls:
+    get:
+      operationId: getSitemapUrls
+      summary: Get Sitemap URLs
+      description: List the dynamic URLs added to the sitemap.
+      tags:
+        - Sitemap
+      security: []
+      responses:
+        '200':
+          description: The request succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SitemapUrls'
+              examples:
+                oK:
+                  summary: OK
+                  value: []
+  /auth/google:
+    get:
+      operationId: signInWithGoogle
+      summary: Sign In With Google
+      description: Redirect to the Google consent page, then handle its callback and create the session.
+      tags:
+        - Auth
+      security: []
+      parameters:
+        - name: code
+          in: query
+          description: Authorization code added by Google on the callback.
+          schema:
+            type: string
+        - name: state
+          in: query
+          description: State value added by Google on the callback.
+          schema:
+            type: string
+        - name: error
+          in: query
+          description: Error added by Google when consent is denied.
+          schema:
+            type: string
+      responses:
+        '302':
+          description: Redirect to Google, or back to the app after the callback.
+          headers:
+            Location:
+              description: Where the browser goes next.
+              schema:
+                type: string
+              example: https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=example-client-id&redirect_uri=http:%2F%2Flocalhost:4000%2Fauth%2Fgoogle&scope=email+profile&state=example-state
+          content:
+            text/html:
+              schema:
+                type: string
+              examples:
+                consentPage:
+                  summary: Consent Page
+                  value: <!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=https://accounts.google.com/o/oauth2/v2/auth?response_type=code&amp;client_id=example-client-id&amp;redirect_uri=http:%2F%2Flocalhost:4000%2Fauth%2Fgoogle&amp;scope=email+profile&amp;state=example-state"></head></html>
+                newUser:
+                  summary: New User
+                  value: <!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=/auth/signup"></head></html>
+                registeredUser:
+                  summary: Registered User
+                  value: <!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=/dashboard"></head></html>
+                loginRejected:
+                  summary: Login Rejected
+                  value: <!DOCTYPE html><html><head><meta http-equiv="refresh" content="0; url=/"></head></html>
+  /auth/email:
+    post:
+      operationId: signInWithEmail
+      summary: Sign In With Email
+      description: Send an 8-character code when otp is missing; verify it and create the session when otp is present.
+      tags:
+        - Auth
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailSignIn'
+            examples:
+              requestEmailOTP:
+                summary: Request Email OTP
+                value:
+                  email: dev@example.com
+              verifyEmailOTP:
+                summary: Verify Email OTP
+                value:
+                  email: dev@example.com
+                  otp: AB12CD34
+      responses:
+        '200':
+          description: The request succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmailSignInResult'
+              examples:
+                newUser:
+                  summary: New User
+                  value:
+                    isSuccess: true
+                    navigateTo: /auth/signup
+                registeredUser:
+                  summary: Registered User
+                  value:
+                    isSuccess: true
+                    navigateTo: /dashboard
+                otpSent:
+                  summary: OTP Sent
+                  value:
+                    isSuccess: true
+        '400':
+          description: The request is invalid or out of sequence.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalidEmail:
+                  summary: Invalid Email
+                  value:
+                    error: true
+                    url: http://localhost:4000/auth/email
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: 'email: Please enter a valid email address'
+                invalidJSON:
+                  summary: Invalid JSON
+                  value:
+                    error: true
+                    url: http://localhost:4000/auth/email
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: Invalid JSON body
+                otpNotGenerated:
+                  summary: OTP Not Generated
+                  value:
+                    error: true
+                    url: http://localhost:4000/auth/email
+                    statusCode: 400
+                    statusMessage: OTP isn't generated
+                    message: OTP isn't generated
+                otpExpired:
+                  summary: OTP Expired
+                  value:
+                    error: true
+                    url: http://localhost:4000/auth/email
+                    statusCode: 400
+                    statusMessage: OTP Expired
+                    message: OTP Expired
+                otpMismatched:
+                  summary: OTP Mismatched
+                  value:
+                    error: true
+                    url: http://localhost:4000/auth/email
+                    statusCode: 400
+                    statusMessage: OTP Mismatched
+                    message: OTP Mismatched
+        '500':
+          description: The server or a service it calls failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                internalServerError:
+                  summary: Internal Server Error
+                  value:
+                    error: true
+                    url: http://localhost:4000/auth/email
+                    statusCode: 500
+                    statusMessage: Some Unknown Error Found
+                    message: Some Unknown Error Found
+  /api/user:
+    post:
+      operationId: updateUserProfile
+      summary: Update User Profile
+      description: Complete the signed-in user's profile.
+      tags:
+        - User
+      security:
+        - session: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserProfile'
+            examples:
+              updateUserProfile:
+                summary: Update User Profile
+                value:
+                  name: Alex Rivera
+                  dob: 1998-05-14
+                  gender: male
+                  phone: '+14155550198'
+      responses:
+        '200':
+          description: The request succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+              examples:
+                oK:
+                  summary: OK
+                  value:
+                    status: OK
+        '400':
+          description: The request is invalid or out of sequence.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalidProfile:
+                  summary: Invalid Profile
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/user
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: 'name: Please enter your full name'
+                invalidJSON:
+                  summary: Invalid JSON
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/user
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: Invalid JSON body
+        '401':
+          description: No user is signed in.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                unauthorized:
+                  summary: Unauthorized
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/user
+                    statusCode: 401
+                    statusMessage: Server Error
+                    message: Unauthorized
+  /api/notification/push/subscribe:
+    post:
+      operationId: subscribeToPush
+      summary: Subscribe To Push
+      description: Store a browser push subscription under its auth key.
+      tags:
+        - Push
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PushSubscription'
+            examples:
+              subscribeToPush:
+                summary: Subscribe To Push
+                value:
+                  endpoint: https://push.example.com/postman
+                  expirationTime: null
+                  keys:
+                    p256dh: example-public-key
+                    auth: postman-example
+      responses:
+        '200':
+          description: The request succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+              examples:
+                oK:
+                  summary: OK
+                  value:
+                    success: true
+        '400':
+          description: The request is invalid or out of sequence.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalidSubscription:
+                  summary: Invalid Subscription
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/notification/push/subscribe
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: 'endpoint: Please provide a valid endpoint'
+                invalidJSON:
+                  summary: Invalid JSON
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/notification/push/subscribe
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: Invalid JSON body
+        '500':
+          description: The server or a service it calls failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                internalServerError:
+                  summary: Internal Server Error
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/notification/push/subscribe
+                    statusCode: 500
+                    statusMessage: Some Unknown Error Found
+                    message: Some Unknown Error Found
+  /api/notification/push/{id}/send:
+    post:
+      operationId: sendPushToOne
+      summary: Send Push To One
+      description: Send a push notification to one subscription. success is false when the VAPID keys are missing.
+      tags:
+        - Push
+      security:
+        - serverToken: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The auth key of the subscription.
+          schema:
+            type: string
+          example: postman-example
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PushNotification'
+            examples:
+              sendPushToOne:
+                summary: Send Push To One
+                value: &a1
+                  title: Hello
+                  body: Sent from Postman
+                  url: /
+      responses:
+        '200':
+          description: The request succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+              examples:
+                oK:
+                  summary: OK
+                  value:
+                    success: true
+                notSent:
+                  summary: Not Sent
+                  value:
+                    success: false
+        '400':
+          description: The request is invalid or out of sequence.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalidNotification:
+                  summary: Invalid Notification
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/notification/push/postman-example/send
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: 'title: Invalid input: expected string, received undefined'
+                invalidJSON:
+                  summary: Invalid JSON
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/notification/push/postman-example/send
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: Invalid JSON body
+        '401':
+          description: The API token is missing or wrong.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalidToken:
+                  summary: Invalid Token
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/notification/push/postman-example/send
+                    statusCode: 401
+                    statusMessage: Unauthorized
+                    message: Invalid or missing API token
+        '500':
+          description: The server or a service it calls failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                internalServerError:
+                  summary: Internal Server Error
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/notification/push/postman-example/send
+                    statusCode: 500
+                    statusMessage: Some Unknown Error Found
+                    message: Some Unknown Error Found
+  /api/notification/push/send:
+    post:
+      operationId: sendPushToAll
+      summary: Send Push To All
+      description: Send a push notification to every subscription. success is false when the VAPID keys are missing.
+      tags:
+        - Push
+      security:
+        - serverToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PushNotification'
+            examples:
+              sendPushToAll:
+                summary: Send Push To All
+                value: *a1
+      responses:
+        '200':
+          description: The request succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Success'
+              examples:
+                oK:
+                  summary: OK
+                  value:
+                    success: true
+                notSent:
+                  summary: Not Sent
+                  value:
+                    success: false
+        '400':
+          description: The request is invalid or out of sequence.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalidNotification:
+                  summary: Invalid Notification
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/notification/push/send
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: 'title: Invalid input: expected string, received undefined'
+                invalidJSON:
+                  summary: Invalid JSON
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/notification/push/send
+                    statusCode: 400
+                    statusMessage: Bad Request
+                    message: Invalid JSON body
+        '401':
+          description: The API token is missing or wrong.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                invalidToken:
+                  summary: Invalid Token
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/notification/push/send
+                    statusCode: 401
+                    statusMessage: Unauthorized
+                    message: Invalid or missing API token
+        '500':
+          description: The server or a service it calls failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+              examples:
+                internalServerError:
+                  summary: Internal Server Error
+                  value:
+                    error: true
+                    url: http://localhost:4000/api/notification/push/send
+                    statusCode: 500
+                    statusMessage: Some Unknown Error Found
+                    message: Some Unknown Error Found
+  /api/notification/push/{id}/unsubscribe:
+    delete:
+      operationId: unsubscribeFromPush
+      summary: Unsubscribe From Push
+      description: Delete a push subscription. An unknown id also returns 200.
+      tags:
+        - Push
+      security: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: The auth key of the subscription.
+          schema:
+            type: string
+          example: postman-example
+      responses:
+        '200':
+          description: The request succeeded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+              examples:
+                oK:
+                  summary: OK
+                  value: {}
+components:
+  securitySchemes:
+    session:
+      type: apiKey
+      in: cookie
+      name: nuxt-session
+      description: Sealed session cookie set by either sign-in route.
+    serverToken:
+      type: http
+      scheme: bearer
+      description: NUXT_PRIVATE_SERVER_VALIDATION_KEY on the target.
+  schemas:
+    Health:
+      type: object
+      required:
+        - status
+        - version
+        - buildTime
+        - node
+      properties:
+        status:
+          type: string
+          const: OK
+        version: &a2
+          type: string
+        buildTime: *a2
+        node: *a2
+    SitemapUrls:
+      type: array
+      items:
+        type: object
+        required:
+          - loc
+          - _sitemap
+        properties:
+          loc: *a2
+          _sitemap: *a2
+    EmailSignIn:
+      type: object
+      required:
+        - email
+      properties:
+        email:
+          type: string
+          format: email
+        otp:
+          type: string
+          description: Leave out to request a code.
+    EmailSignInResult:
+      type: object
+      required:
+        - isSuccess
+      properties:
+        isSuccess:
+          type: boolean
+        navigateTo: *a2
+    UserProfile:
+      type: object
+      required:
+        - name
+        - dob
+        - gender
+        - phone
+      properties:
+        name:
+          type: string
+          minLength: 2
+        dob:
+          type: string
+          minLength: 1
+        gender:
+          type: string
+          enum:
+            - male
+            - female
+            - other
+        phone:
+          type: string
+          minLength: 7
+          pattern: ^\+?\d{7,15}$
+    Status:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          const: OK
+    Success:
+      type: object
+      required:
+        - success
+      properties:
+        success:
+          type: boolean
+    Empty:
+      type: object
+    PushSubscription:
+      type: object
+      required:
+        - endpoint
+        - keys
+      properties:
+        endpoint:
+          type: string
+          format: uri
+        expirationTime:
+          type:
+            - number
+            - 'null'
+        keys:
+          type: object
+          required:
+            - p256dh
+            - auth
+          properties:
+            p256dh: *a2
+            auth: *a2
+    PushNotification:
+      type: object
+      required:
+        - title
+        - body
+        - url
+      properties:
+        title: *a2
+        body: *a2
+        url: *a2
+        icon: *a2
+    Error:
+      type: object
+      required:
+        - error
+        - url
+        - statusCode
+        - statusMessage
+        - message
+      properties:
+        error:
+          type: boolean
+          const: true
+        url: *a2
+        statusCode:
+          type: integer
+        statusMessage: *a2
+        message: *a2

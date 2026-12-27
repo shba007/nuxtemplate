@@ -1,0 +1,33 @@
+$kind: http-request
+name: Send Push To One
+method: POST
+url: '{{base_url}}/api/notification/push/{{subscription_id}}/send'
+order: 8000
+headers:
+  - key: Accept
+    value: application/json
+  - key: Content-Type
+    value: application/json
+  - key: Authorization
+    value: Bearer {{server_validation_key}}
+body:
+  type: json
+  content: |-
+    {
+      "title": "Hello",
+      "body": "Sent from Postman",
+      "url": "/"
+    }
+scripts:
+  - type: beforeRequest
+    language: text/javascript
+    code: if (!pm.environment.get("server_validation_key")) pm.execution.skipRequest();
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200", function () {
+        pm.response.to.have.status(200);
+      });
+      pm.test("Reports success", function () {
+        pm.expect(pm.response.json().success).to.eql(true);
+      });

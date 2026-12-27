@@ -1,0 +1,22 @@
+$kind: http-request
+name: Sign In With Google
+method: GET
+url: '{{base_url}}/auth/google'
+order: 3000
+headers:
+  - key: Accept
+    value: text/html
+settings:
+  followRedirects: false
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 302", function () {
+        pm.response.to.have.status(302);
+      });
+      pm.test("Redirects to Google with this app's callback", function () {
+        const location = pm.response.headers.get("Location");
+        pm.expect(location).to.match(/^https:\/\/accounts\.google\.com\//);
+        pm.expect(location).to.include("redirect_uri=").and.to.include("state=");
+      });

@@ -1,5 +1,3 @@
-import type { NotificationSubscription } from '../subscribe.post'
-
 export default defineEventHandler(async (event) => {
   try {
     const { id } = getRouterParams(event)

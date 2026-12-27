@@ -27,3 +27,6 @@ logs
 # Database files
 *.db
 *.db-*
+
+# Postman Dataset Engine
+postman/datasets/**/.resources/**/*.db

@@ -17,7 +17,7 @@
     "detect": "betterleaks git",
     "lint": "vp lint . --fix",
     "format": "vp fmt .",
-    "test:load": "k6 run tests/load.test.ts",
+    "test:load": "k6 run test/load.test.ts",
     "build": "nuxt build",
     "generate": "nuxt generate",
     "preview": "nuxt preview",

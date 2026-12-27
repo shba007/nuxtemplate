@@ -1,0 +1,16 @@
+$kind: collection
+name: RESTful API
+description: HTTP routes served by NuxTemplate.
+variables:
+  - key: base_url
+    value: http://localhost:3000
+  - key: subscription_id
+    value: postman-example
+  - key: name
+    value: Alex Rivera
+  - key: dob
+    value: 1998-05-14
+  - key: gender
+    value: male
+  - key: phone
+    value: '+14155550198'

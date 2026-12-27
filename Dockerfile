@@ -25,6 +25,8 @@ ARG BUILD_TIME
 
 WORKDIR /app
 
+RUN mkdir .data && chown bun:bun .data
+
 COPY --from=builder --chown=bun:bun /app/.output ./.output
 
 ENV NODE_ENV=production

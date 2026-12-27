@@ -1,0 +1,29 @@
+$kind: http-example
+name: 200 OTP Sent
+request:
+  method: POST
+  url: '{{base_url}}/auth/email'
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "dev@example.com"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "isSuccess": true
+      }
+order: 1000

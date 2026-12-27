@@ -32,7 +32,6 @@ export async function findOrCreateNotionUser(authUser: { sub?: string; name?: st
     }
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const data: any = await notion.pages.create({
     parent: { data_source_id: notionDbId.user },
     ...(authUser.picture && {

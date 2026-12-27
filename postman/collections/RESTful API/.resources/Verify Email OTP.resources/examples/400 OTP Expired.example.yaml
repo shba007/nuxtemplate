@@ -1,0 +1,34 @@
+$kind: http-example
+name: 400 OTP Expired
+request:
+  method: POST
+  url: '{{base_url}}/auth/email'
+  headers:
+    - key: Accept
+      value: application/json
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "email": "dev@example.com",
+        "otp": "AB12CD34"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "error": true,
+        "url": "http://localhost:4000/auth/email",
+        "statusCode": 400,
+        "statusMessage": "OTP Expired",
+        "message": "OTP Expired"
+      }
+order: 4000

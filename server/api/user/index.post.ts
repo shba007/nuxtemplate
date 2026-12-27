@@ -1,7 +1,5 @@
 export default defineEventHandler(async (event) => {
-  const { data } = await readValidatedBody(event, userFormSchema.safeParse)
-
-  if (!data) return
+  const data = await readValidBody(event, userFormSchema)
 
   const { user } = await requireUserSession(event)
 

@@ -2,7 +2,7 @@ import { defineConfig } from 'vite-plus'
 
 export default defineConfig({
   lint: {
-    ignorePatterns: ['src-tauri/**', 'server/database/migrations/**', '.nuxt/**', '.output/**', 'dist/**'],
+    ignorePatterns: ['src-tauri/**', 'server/database/migrations/**', '.nuxt/**', '.output/**', 'dist/**', 'postman/**'],
     plugins: ['typescript', 'unicorn', 'oxc', 'vue'],
   },
   fmt: {
@@ -11,6 +11,6 @@ export default defineConfig({
     singleQuote: true,
     trailingComma: 'es5',
     bracketSameLine: true,
-    ignorePatterns: ['src-tauri/**', 'server/database/migrations/**', '.nuxt/**', '.output/**', 'dist/**', 'bun.lock', 'CHANGELOG.md', '*.db', '*.db-*'],
+    ignorePatterns: ['src-tauri/**', 'server/database/migrations/**', '.nuxt/**', '.output/**', 'dist/**', '.postman/**', 'postman/**', 'bun.lock', 'CHANGELOG.md', '*.db', '*.db-*'],
   },
 })
