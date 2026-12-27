@@ -1,5 +1,31 @@
 # Changelog
 
+## v0.2.19
+
+[compare changes](https://github.com/shba007/nuxtemplate/compare/v0.2.18...v0.2.19)
+
+### 🚀 Enhancements
+
+- Update brand logo to A3 clean ridge and sync all assets ([e8ef744](https://github.com/shba007/nuxtemplate/commit/e8ef744))
+- Harden server validation/auth and add git-native postman workspace ([65046d2](https://github.com/shba007/nuxtemplate/commit/65046d2))
+
+### 💅 Refactors
+
+- Rename session cookie and enhance comment explanations in db and notion utilities ([4c81ac7](https://github.com/shba007/nuxtemplate/commit/4c81ac7))
+
+### 🏡 Chore
+
+- Update environment variable handling and add healthchecks in Docker Compose files ([44885b8](https://github.com/shba007/nuxtemplate/commit/44885b8))
+- Migrate to betterleaks and vite-plus (oxlint, oxfmt) ([bafc5d6](https://github.com/shba007/nuxtemplate/commit/bafc5d6))
+
+### ✅ Tests
+
+- Configure vitest unit/nuxt suites, enable in ci, and add rule ([defa596](https://github.com/shba007/nuxtemplate/commit/defa596))
+
+### ❤️ Contributors
+
+- Shirsendu Bairagi ([@shba007](https://github.com/shba007))
+
 ## v0.2.18
 
 [compare changes](https://github.com/shba007/nuxtemplate/compare/v0.2.17...v0.2.18)

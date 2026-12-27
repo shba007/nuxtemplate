@@ -1,6 +1,6 @@
 {
   "name": "nuxtemplate",
-  "version": "0.2.18",
+  "version": "0.2.19",
   "private": true,
   "description": "Nuxt + Typescript + Tailwind + Tauri Template",
   "license": "MIT",
