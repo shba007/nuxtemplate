@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/shba007/nuxtemplate:latest
+    image: ghcr.io/shba007/nuxtemplate:latest@sha256:0753a952ab03776b07dcc0705caf5666fa2a058a447a59bda20de2b0362c864e
     environment:
       NODE_ENV: ${NODE_ENV}
       NUXT_PUBLIC_SITE_URL: ${NUXT_PUBLIC_SITE_URL}
